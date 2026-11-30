@@ -180,13 +180,13 @@ Nomi delle dimensioni (terminologia Intel): **qword** = 64 bit, **dword** = 32 b
 
 #### Quale sottoregistro prende un `mov`
 
-|Istruzione|Byte scritti|Il resto del registro a 64 bit|
-|---|---|---|
-|`mov rdi, …`|8|–|
-|`mov edi, …`|4|**azzerato** (bit 32–63 = 0)|
-|`mov di, …`|2|invariato|
-|`mov dil, …`|1 (bit 0–7)|invariato|
-|`mov ah, …`|1 (bit 8–15)|invariato|
+| Istruzione   | Byte scritti | Il resto del registro a 64 bit |
+| ------------ | ------------ | ------------------------------ |
+| `mov rdi, …` | 8            | –                              |
+| `mov edi, …` | 4            | **azzerato** (bit 32–63 = 0)   |
+| `mov di, …`  | 2            | invariato                      |
+| `mov dil, …` | 1 (bit 0–7)  | invariato                      |
+| `mov ah, …`  | 1 (bit 8–15) | invariato                      |
 
 Esempio (come negli appunti): `mov edi, 0x401180` → `rdi = 0x0000000000401180`. Il compilatore usa `edi` invece di `rdi` quando il valore entra in 32 bit: encoding più corto, stesso risultato.
 
