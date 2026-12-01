@@ -10,4 +10,5 @@
 - [[Code reuse and defenses]]
 - [[Mitigations and memory safety]]
 - [[Finding bugs]]
+- [[Trusted computing]]
 - 

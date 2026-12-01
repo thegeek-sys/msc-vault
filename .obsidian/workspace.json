@@ -14,87 +14,87 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "class/System Security/System Security.md",
+                "file": "class/Security/Security.md",
                 "mode": "source",
                 "source": false
               },
               "pinned": true,
               "icon": "lucide-file",
-              "title": "System Security"
+              "title": "Security"
             }
           },
           {
-            "id": "62f454f4e4f3f5cd",
+            "id": "49c09f7b44186070",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "class/System Security/04-Reverse Engineering.md",
+                "file": "class/Security/Trusted computing.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "04-Reverse Engineering"
+              "title": "Trusted computing"
             }
           },
           {
-            "id": "68bef48176d7797f",
+            "id": "21ea35905495ed9b",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "class/System Security/cheatsheet.md",
+                "file": "class/Security/Finding bugs.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "cheatsheet"
+              "title": "Finding bugs"
             }
           },
           {
-            "id": "a2a54ae8c255a62b",
+            "id": "a6475898f60e1561",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "class/System Security/x86-64 assembly.md",
+                "file": "class/Security/Mitigations and memory safety.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "x86-64 assembly"
+              "title": "Mitigations and memory safety"
             }
           },
           {
-            "id": "18eada39d204ae36",
+            "id": "2b5aeccf5b9d91c1",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "System Security/Introduction.md",
+                "file": "class/Security/Code reuse and defenses.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Introduction"
+              "title": "Code reuse and defenses"
             }
           },
           {
-            "id": "87a999f33e4c95d8",
+            "id": "9dad7f403eb4b59d",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "flet-notes/2026-10-30-syssec.md",
+                "file": "class/Security/Memory Corruption.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "2026-10-30-syssec"
+              "title": "Memory Corruption"
             }
           }
         ],
-        "currentTab": 2
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -128,7 +128,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "",
+                "query": "pepper",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -149,7 +149,8 @@
               "title": "Bookmarks"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "horizontal",
@@ -170,7 +171,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "class/Artificial Intelligence/Heuristic search.md",
+                "file": "class/Security/Security.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -263,16 +264,26 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "68bef48176d7797f",
+  "active": "49c09f7b44186070",
   "lastOpenFiles": [
+    "files/Pasted image 20261130233436.png",
+    "files/Pasted image 20261130233243.png",
+    "files/Pasted image 20261130214406.png",
+    "class/Security/Finding bugs.md",
+    "class/Security/Untitled 1.md",
+    "class/Security/Trusted computing.md",
+    "files/Pasted image 20261130212154.png",
+    "files/Pasted image 20261130211218.png",
+    "files/Pasted image 20261130211011.png",
+    "files/Pasted image 20261130204835.png",
+    "class/Security/Security.md",
+    "class/Security/Code reuse and defenses.md",
+    "class/System Security/cheatsheet.md",
     "class/Artificial Intelligence/Symbolic planning/Delete relaxation heuristics.md",
     "class/Artificial Intelligence/Symbolic planning/Abstraction heuristics.md",
     "class/Artificial Intelligence/Symbolic planning/Critical-Path heuristics.md",
     "class/Artificial Intelligence/Symbolic planning/Pattern Database heuristics.md",
-    "class/Security/Code reuse and defenses.md",
     "class/Security/Mitigations and memory safety.md",
-    "class/System Security/cheatsheet.md",
-    "class/Security/Finding bugs.md",
     "flet-notes/2026-11-26-ai.md",
     "files/Pasted image 20261126204433.png",
     "files/Pasted image 20261126193944.png",
@@ -281,15 +292,8 @@
     "files/Pasted image 20261126191142.png",
     "class/Artificial Intelligence/Basics, and Blind Search.md",
     "files/Pasted image 20261126182217.png",
-    "files/Pasted image 20261126182118.png",
-    "files/Pasted image 20261126182040.png",
-    "files/Pasted image 20261126180926.png",
     "class/Artificial Intelligence/Artificial Intelligence.md",
     "class/Artificial Intelligence/Symbolic planning/Symbolic planning.md",
-    "files/Pasted image 20261126173807.png",
-    "files/Pasted image 20261126173728.png",
-    "files/Pasted image 20261126171604.png",
-    "class/Security/Security.md",
     "flet-notes/2026-11-17-ai.md",
     "class/Artificial Intelligence/Heuristic search.md",
     "class/Security/Memory Corruption.md",
@@ -299,8 +303,6 @@
     "class/Artificial Intelligence/Sparse search.md",
     "class/Security/Untitled.md",
     "class/Security/OS, CPU, and Assembly.md",
-    "class/Security/Asymmetric Cryptography.md",
-    "class/Security/Certificates.md",
     "files/IMG_3815.jpeg.sb-e8b0a361-JNsQ6i",
     "class/Artificial Intelligence/Symbolic planning",
     "files/IMG_3754.heic",
