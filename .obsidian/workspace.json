@@ -24,6 +24,48 @@
             }
           },
           {
+            "id": "2bda5373e008fb9a",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "class/Artificial Intelligence/Basics, and Blind Search.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Basics, and Blind Search"
+            }
+          },
+          {
+            "id": "ff378a97e2de528e",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "class/Artificial Intelligence/Heuristic search.md",
+                "mode": "preview",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Heuristic search"
+            }
+          },
+          {
+            "id": "393181c2f281fcc0",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Artificial Intelligence/cheatsheet.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "cheatsheet"
+            }
+          },
+          {
             "id": "7acda3b722dc7bfe",
             "type": "leaf",
             "state": {
@@ -108,7 +150,7 @@
             }
           }
         ],
-        "currentTab": 6
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -277,8 +319,16 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "094f8ff348bddf85",
+  "active": "ff378a97e2de528e",
   "lastOpenFiles": [
+    "class/Artificial Intelligence/Basics, and Blind Search.md",
+    "class/Artificial Intelligence/Heuristic search.md",
+    "Artificial Intelligence/cheatsheet.md",
+    "class/Artificial Intelligence/Artificial Intelligence.md",
+    "files/Pasted image 20261201232943.png",
+    "files/Pasted image 20261201232743.png",
+    "files/Pasted image 20261201232632.png",
+    "Artificial Intelligence",
     "flet-notes/2026-12-01-ai.md",
     "flet-notes/2026-11-10-ai.md",
     "class/Artificial Intelligence/Symbolic planning/Delete relaxation heuristics.md",
@@ -300,22 +350,14 @@
     "class/Artificial Intelligence/Symbolic planning/Pattern Database heuristics.md",
     "class/Security/Mitigations and memory safety.md",
     "flet-notes/2026-11-26-ai.md",
-    "files/Pasted image 20261126204433.png",
-    "files/Pasted image 20261126193944.png",
     "flet-notes/2026-11-24-ai.md",
-    "files/Pasted image 20261126191142.png",
-    "class/Artificial Intelligence/Basics, and Blind Search.md",
-    "class/Artificial Intelligence/Artificial Intelligence.md",
     "class/Artificial Intelligence/Symbolic planning/Symbolic planning.md",
     "flet-notes/2026-11-17-ai.md",
-    "class/Artificial Intelligence/Heuristic search.md",
     "class/Security/Memory Corruption.md",
     "class/Artificial Intelligence/Symbolic planning/Formalisms.md",
     "files/IMG_3852.heic",
     "flet-notes/2026-11-05-ai.md",
     "class/Artificial Intelligence/Sparse search.md",
-    "class/Security/Untitled.md",
-    "class/Security/OS, CPU, and Assembly.md",
     "files/IMG_3815.jpeg.sb-e8b0a361-JNsQ6i",
     "class/Artificial Intelligence/Symbolic planning",
     "files/IMG_3754.heic",
@@ -323,7 +365,6 @@
     "class/System Security",
     "class/Artificial Intelligence",
     "class/Security",
-    "files",
-    "flet-notes"
+    "files"
   ]
 }

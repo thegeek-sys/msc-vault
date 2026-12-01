@@ -8,3 +8,6 @@
 - [[Abstraction heuristics|Symbolic planning: Abstraction heuristics]]
 - [[Pattern Database heuristics|Symbolic planning: Pattern database heuristics]]
 - 
+
+- [[Artificial Intelligence/cheatsheet]]
+- 
