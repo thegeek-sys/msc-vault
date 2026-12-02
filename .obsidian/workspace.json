@@ -24,6 +24,20 @@
             }
           },
           {
+            "id": "7019a501ab3b64fb",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "class/Artificial Intelligence/ML basics.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "ML basics"
+            }
+          },
+          {
             "id": "9653d04976499b0c",
             "type": "leaf",
             "state": {
@@ -49,20 +63,6 @@
               },
               "icon": "lucide-file",
               "title": "Sparse search"
-            }
-          },
-          {
-            "id": "393181c2f281fcc0",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Artificial Intelligence/cheatsheet.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "cheatsheet"
             }
           },
           {
@@ -319,10 +319,23 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "9653d04976499b0c",
+  "active": "7019a501ab3b64fb",
   "lastOpenFiles": [
-    "class/Artificial Intelligence/Artificial Intelligence.md",
+    "files/Pasted image 20261202190843.png",
+    "files/Pasted image 20261202180348.png",
+    "class/Artificial Intelligence/PLACEHOLDER slide 27 - AND, OR, NOT neurons.md",
+    "class/Artificial Intelligence/ML basics.md",
+    "files/Pasted image 20261202175650.png",
+    "files/Pasted image 20261202175624.png",
+    "class/Artificial Intelligence/Symbolic planning/Formalisms.md",
+    "files/Pasted image 20261202175524.png",
+    "files/Pasted image 20261202175019.png",
+    "files/Pasted image 20261202174522.png",
+    "class/Artificial Intelligence/PLACEHOLDER slide 24 - neuron diagram.md",
+    "files/Pasted image 20261202171959.png",
     "class/Artificial Intelligence/Sparse search.md",
+    "class/Artificial Intelligence/Symbolic planning/Pattern Database heuristics.md",
+    "class/Artificial Intelligence/Artificial Intelligence.md",
     "Artificial Intelligence/cheatsheet.md",
     "class/Artificial Intelligence/Heuristic search.md",
     "class/Artificial Intelligence/Basics, and Blind Search.md",
@@ -334,30 +347,18 @@
     "flet-notes/2026-11-10-ai.md",
     "class/Artificial Intelligence/Symbolic planning/Delete relaxation heuristics.md",
     "class/Security/Trusted computing.md",
-    "files/Pasted image 20261130233436.png",
-    "files/Pasted image 20261130233243.png",
-    "files/Pasted image 20261130214406.png",
     "class/Security/Finding bugs.md",
     "class/Security/Untitled 1.md",
-    "files/Pasted image 20261130212154.png",
-    "files/Pasted image 20261130211218.png",
-    "files/Pasted image 20261130211011.png",
-    "files/Pasted image 20261130204835.png",
     "class/Security/Security.md",
     "class/Security/Code reuse and defenses.md",
     "class/System Security/cheatsheet.md",
     "class/Artificial Intelligence/Symbolic planning/Abstraction heuristics.md",
     "class/Artificial Intelligence/Symbolic planning/Critical-Path heuristics.md",
-    "class/Artificial Intelligence/Symbolic planning/Pattern Database heuristics.md",
     "class/Security/Mitigations and memory safety.md",
     "flet-notes/2026-11-26-ai.md",
     "flet-notes/2026-11-24-ai.md",
     "class/Artificial Intelligence/Symbolic planning/Symbolic planning.md",
-    "flet-notes/2026-11-17-ai.md",
-    "class/Security/Memory Corruption.md",
-    "class/Artificial Intelligence/Symbolic planning/Formalisms.md",
     "files/IMG_3852.heic",
-    "flet-notes/2026-11-05-ai.md",
     "files/IMG_3815.jpeg.sb-e8b0a361-JNsQ6i",
     "class/Artificial Intelligence/Symbolic planning",
     "files/IMG_3754.heic",
