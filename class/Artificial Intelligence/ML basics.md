@@ -478,3 +478,73 @@ The update rule has the same shape in every layer: $w_{i,j} \leftarrow w_{i,j} -
 
 >[!warning]
 >The weights are updated only **after** the backward pass is complete. If we updated them during the backward pass, the $\Delta$s of the earlier layers would be computed with weights that had already changed, which would no longer be the gradient of the loss in the current point.
+
+#### Derivation of the update rules
+We use the decomposition: $L(W) = \sum_{n_k \in \mathbf{n}_L} L_k(W)$ with $L_k(W) = (\mathbf{y}_k - a_k)^2$, the error of the single output neuron $n_k$. We derive each $L_k$ separately and then sum.
+
+##### Output layer $L$
+>[!info] $\mathbf{n}_L$ neuron $n_k$
+>- propagated → $\Delta_k = -2(\mathbf{y}_k - a_k) \cdot g'(in_k)$
+>- update → $w_{j,k} \leftarrow w_{j,k} - \alpha \cdot a_j \cdot \Delta_k$
+
+$$
+\begin{align}
+\frac{\partial L_k(W)}{\partial w_{j,k}}
+&= \frac{\partial L_k(W)}{\partial a_k} \frac{\partial a_k}{\partial in_k} \frac{\partial in_k}{\partial w_{j,k}} && \text{chain rule} \\
+&= \frac{\partial (\mathbf{y}_k - a_k)^2}{\partial a_k} \frac{\partial a_k}{\partial in_k} \frac{\partial in_k}{\partial w_{j,k}} && \text{definition of } L_k \\
+&= \frac{\partial (\mathbf{y}_k^2 - 2\mathbf{y}_k a_k + a_k^2)}{\partial a_k} \frac{\partial a_k}{\partial in_k} \frac{\partial in_k}{\partial w_{j,k}} && \text{expand the square} \\
+&= (-2\mathbf{y}_k + 2a_k) \frac{\partial a_k}{\partial in_k} \frac{\partial in_k}{\partial w_{j,k}} && \text{derivative w.r.t. } a_k \\
+&= -2(\mathbf{y}_k - a_k) \frac{\partial a_k}{\partial in_k} \frac{\partial in_k}{\partial w_{j,k}} && \text{collect } -2 \\
+&= -2(\mathbf{y}_k - a_k) \frac{\partial g(in_k)}{\partial in_k} \frac{\partial in_k}{\partial w_{j,k}} && a_k = g(in_k) \\
+&= -2(\mathbf{y}_k - a_k)\, g'(in_k) \frac{\partial in_k}{\partial w_{j,k}} && \text{definition of } g' \\
+&= -2(\mathbf{y}_k - a_k)\, g'(in_k) \frac{\partial \sum_{n_{j'} \in \mathbf{n}_{L-1}} w_{j',k}\, a_{j'}}{\partial w_{j,k}} && in_k = \textstyle\sum_{j'} w_{j',k}\, a_{j'} \\
+&= -2(\mathbf{y}_k - a_k)\, g'(in_k)\, a_j && \text{derivative} \\
+&= \Delta_k\, a_j && \text{definition of } \Delta_k
+\end{align}
+$$
+
+where:
+- **expand the square / derivative** → $\mathbf{y}_k$ is a constant (it is the correct output from the training data), so $\mathbf{y}_k^2$ has derivative $0$, $-2\mathbf{y}_k a_k$ has derivative $-2\mathbf{y}_k$ and $a_k^2$ has derivative $2a_k$
+- **last derivative** → in the sum $\sum_{j'} w_{j',k}\, a_{j'}$ only the term with $j' = j$ contains $w_{j,k}$, and its derivative is $a_j$. All the other terms are constants with respect to $w_{j,k}$, so they disappear
+
+So $\frac{\partial L}{\partial w_{j,k}} = a_j \cdot \Delta_k$, which plugged into gradient descent gives exactly the update rule.
+
+>[!note] Capiamo
+>![[bangdesk.gif]]
+>Il primo passaggio della chain rule si legge come **"dipende da"** (dalla loss verso il peso, cioè l'ordine in cui sono scritti i fattori): $L_k$ dipende da $a_k$ (output del neuron), che dipende da $in_k$, che dipende da $w_{j,k}$
+>
+>Regola per non sbagliare il verso: in ogni frazione **il numeratore dipende dal denominatore**. Ad esempio $\frac{\partial a_j}{\partial in_j}$ si legge "come cambia $a_j$ quando cambia $in_j$", e infatti $a_j = g(in_j)$.
+>
+>Ogni denominatore è il numeratore della frazione successiva ($a_k$, $in_k$, $a_j$, …): è questo che "incatena" i fattori. Se li semplificassi come normali frazioni resterebbe proprio $\frac{\partial L_k}{\partial w_{i,j}}$.
+
+##### Layer $L-1$ (for reference)
+>[!info] $\mathbf{n}_{L-1}$ neuron $n_j$
+>- propagated → $\Delta_j = \sum_{n_k \in \mathbf{n}_L} w_{j,k}\, \Delta_k \cdot g'(in_j)$
+>- update → $w_{i,j} \leftarrow w_{i,j} - \alpha \cdot a_i \cdot \Delta_j$
+
+Now the weight $w_{i,j}$ is one layer further from the output, so the chain is longer: $w_{i,j} \to in_j \to a_j \to in_k \to a_k \to L_k$.
+
+$$
+\begin{align}
+\frac{\partial L_k(W)}{\partial w_{i,j}}
+&= \frac{\partial L_k(W)}{\partial a_k} \frac{\partial a_k}{\partial in_k} \frac{\partial in_k}{\partial a_j} \frac{\partial a_j}{\partial in_j} \frac{\partial in_j}{\partial w_{i,j}} && \text{chain rule} \\
+&= -2(\mathbf{y}_k - a_k)\, g'(in_k) \frac{\partial in_k}{\partial a_j} \frac{\partial a_j}{\partial in_j} \frac{\partial in_j}{\partial w_{i,j}} && \text{as for layer } L \\
+&= \Delta_k \frac{\partial in_k}{\partial a_j} \frac{\partial a_j}{\partial in_j} \frac{\partial in_j}{\partial w_{i,j}} && \text{definition of } \Delta_k \\
+&= \Delta_k \frac{\partial \sum_{n_{j'} \in \mathbf{n}_{L-1}} w_{j',k}\, a_{j'}}{\partial a_j} \frac{\partial a_j}{\partial in_j} \frac{\partial in_j}{\partial w_{i,j}} && \text{definition of } in_k \\
+&= \Delta_k\, w_{j,k} \frac{\partial a_j}{\partial in_j} \frac{\partial in_j}{\partial w_{i,j}} && \text{derivative} \\
+&= \Delta_k\, w_{j,k} \frac{\partial g(in_j)}{\partial in_j} \frac{\partial in_j}{\partial w_{i,j}} && a_j = g(in_j) \\
+&= \Delta_k\, w_{j,k}\, g'(in_j) \frac{\partial in_j}{\partial w_{i,j}} && \text{definition of } g' \\
+&= \Delta_k\, w_{j,k}\, g'(in_j) \frac{\partial \sum_{n_{i'} \in \mathbf{n}_{L-2}} w_{i',j}\, a_{i'}}{\partial w_{i,j}} && \text{definition of } in_j \\
+&= \Delta_k\, w_{j,k}\, g'(in_j)\, a_i && \text{derivative}
+\end{align}
+$$
+
+where:
+- **the first part is re-used** → the first two factors are exactly the ones already computed for layer $L$, i.e. $\Delta_k$. This is the backpropagation: we don't redo that part of the chain
+- **derivative w.r.t. $a_j$** → this time the sum $in_k = \sum_{j'} w_{j',k}\, a_{j'}$ is derived with respect to $a_j$ (not to a weight), so only the term $w_{j,k}\, a_j$ survives, with derivative $w_{j,k}$
+
+This is the derivative of the error of **one** output neuron $n_k$. But $n_j$ is connected to **all** the output neurons (its outgoing edges), so $w_{i,j}$ influences all of them. Summing up over the outgoing edges of $n_j$:
+$$\frac{\partial L(W)}{\partial w_{i,j}} = \sum_{n_k \in \mathbf{n}_L} \Delta_k\, w_{j,k}\, g'(in_j)\, a_i = \Delta_j\, a_i$$
+
+>[!tip]
+>The two derivations have the same structure: chain rule, then each factor is replaced by its definition ($L_k$, $a = g(in)$, $in = \sum w\, a$) and derived. The only differences for layer $L-1$ are that the first part is replaced by the already known $\Delta_k$, and that we sum over all the output neurons because $n_j$ feeds all of them. Going further back (layer $L-2$, …) works the same way, re-using the $\Delta_j$.
