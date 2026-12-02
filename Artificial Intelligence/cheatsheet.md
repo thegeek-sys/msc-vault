@@ -5,17 +5,19 @@ Sem: WiSe 26/27
 - espansione → sse nodo corrente è goal
 - generazione → vicini del nodo espanso sono goal
 
-| alg       | metodo                  | goal test   | cost update | duplicati     | complete                | optimal                       |
-| --------- | ----------------------- | ----------- | ----------- | ------------- | ----------------------- | ----------------------------- |
-| DFS       | lifo (ricorsivo)        | espensione  | -           | -             | no (si se aciclico)     | no                            |
-| BFS       | fifo                    | generazione | -           | open u closed | si (b finito)           | si (unit cost)                |
-| UCS       | minimo g (=Dijkstra)    | espansione  | si          | open u closed | si (c > 0)              | si                            |
-| IDS       | DFS incrementando limit | espansione  | -           | -             | si                      | si (unit cost)                |
-| GBFS      | minimo h                | espansione  | no          | open u closed | si (state space finito) | no                            |
-| A*        | minimo g+h              | espansione  | si          | open u closed | si                      | si (h consistent, goal-aware) |
-| A* reopen | minimo g+h              | espansione  | si          | open u closed | si                      | si (h admissible)             |
+| alg       | metodo                  | goal test   | cost update | duplicati     | complete                   | optimal                       |
+| --------- | ----------------------- | ----------- | ----------- | ------------- | -------------------------- | ----------------------------- |
+| DFS       | lifo (ricorsivo)        | espensione  | -           | -             | no (si se aciclico)        | no                            |
+| BFS       | fifo                    | generazione | -           | open u closed | si (b finito)              | si (unit cost)                |
+| UCS       | minimo g (=Dijkstra)    | espansione  | si          | open u closed | si (c > 0)                 | si                            |
+| IDS       | DFS incrementando limit | espansione  | -           | -             | si                         | si (unit cost)                |
+| GBFS      | minimo h                | espansione  | no          | open u closed | si (state space finito)    | no                            |
+| A*        | minimo g+h              | espansione  | si          | open u closed | si                         | si (h consistent, goal-aware) |
+| A* reopen | minimo g+h              | espansione  | si          | open u closed | si                         | si (h admissible)             |
+| MCTS      | sparse search           | -           | -           | -             | si (dipende da time limit) | si (dipende da time limit)    |
+|           |                         |             |             |               |                            |                               |
 
->[!warning] A* vs. A* reopen
+>[!warning] A\* vs. A\* reopen
 >![[Pasted image 20261201232943.png]]
 >![[Pasted image 20261201232743.png]]
 >
@@ -29,20 +31,20 @@ Sem: WiSe 26/27
 ## summary
 **Cap. 3 – Blind search**
 - [ ] Generic Tree Search e Generic Graph Search (lo schema da cui derivano gli altri)
-- [ ] Breadth-First Search (goal test alla generazione)
-- [ ] Depth-First Search (ricorsiva, tree search)
-- [ ] Depth-Limited Search e Iterative Deepening Search
-- [ ] Uniform-Cost Search (equivalente a Dijkstra)
+- [x] Breadth-First Search (goal test alla generazione)
+- [x] Depth-First Search (ricorsiva, tree search)
+- [x] Depth-Limited Search e Iterative Deepening Search
+- [x] Uniform-Cost Search (equivalente a Dijkstra)
 - [ ] Bidirectional search: compare solo nella tabella riassuntiva, non è trattata
 
 **Cap. 4 – Heuristic search**
-- [ ] Greedy Best-First Search
-- [ ] A*, nella variante con duplicate elimination senza re-opening e in quella con re-opening
+- [x] Greedy Best-First Search
+- [x] A*, nella variante con duplicate elimination senza re-opening e in quella con re-opening
 
 **Cap. 5 – Sparse search**
-- [ ] Hill climbing (gradient descent), anche con random walk
-- [ ] Monte-Carlo Tree Search, composta da TreePolicy, ExpandOne, RollOut e UpdatePath
-- [ ] UCT, cioè MCTS con la formula UCB nella Select, e le varianti guidate da policy ed euristiche
+- [x] Hill climbing (gradient descent), anche con random walk
+- [x] Monte-Carlo Tree Search, composta da TreePolicy, ExpandOne, RollOut e UpdatePath
+- [x] UCT, cioè MCTS con la formula UCB nella Select, e le varianti guidate da policy ed euristiche
 
 **Cap. 6 – Formalismi**
 - [ ] Conversioni FDR→STRIPS e STRIPS→FDR (naïve e "clever")

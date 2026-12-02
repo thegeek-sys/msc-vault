@@ -488,7 +488,7 @@ For each set $\{p_{1},\dots,p_{k}\}$ found, make one FDR variable $v$ with domai
 
 In general, PlanEx and PlanLen have the same complexity, however, within particular applications, bounded length plan existence (optimal planning) is often harder than plan existence (satisficing planning).
 
-In many planning benchmark domains, PlanLes is NP-complete while PlanEx is in P (e.g. blocksworld).
+In many planning benchmark domains, PlanLen is NP-complete while PlanEx is in P (e.g. blocksworld).
 
 >[!tldr]
 >In practice, optimal planning is (almost) never easy.
