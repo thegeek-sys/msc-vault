@@ -70,7 +70,7 @@ Monte-Carlo Tree Search is one of the most important algorithms in the field of 
 
 During each iteration proceeds as it follows:
 1. **Tree policy** selects a leaf node (a node that has at least one non-expanded action) $n_{L}$ and traverses the current tree from root $n_{0}$ to leaf $n_{L}$
-2. expand an arbitrary non-expanded action in $n_{L}$, yielding a new node $n'_{L}$ added to the tree
+2. **expand** an arbitrary non-expanded action in $n_{L}$, yielding a new node $n'_{L}$ added to the tree
 3. perform a sample run from $n'_{L}$, using a **rollout policy** up to a *terminal node* $n_{T}$
 4. update *visit counts* $N(n,a)$ and *average action-rewards* $Q(n,a)$ on the path fro $n'_{L}$ to $n_{0}$, with the *reward* $r$ obtained in $n_{T}$
 
