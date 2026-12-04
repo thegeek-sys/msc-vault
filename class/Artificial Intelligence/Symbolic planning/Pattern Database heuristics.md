@@ -3,6 +3,21 @@ Class: "[[Artificial Intelligence]]"
 Sem: WiSe 26/27
 ---
 ---
+## Index
+- [[#Projections and PDB heuristics|Projections and PDB heuristics]]
+	- [[#Projections and PDB heuristics#Larger patterns = refinements|Larger patterns = refinements]]
+	- [[#Projections and PDB heuristics#Implementation|Implementation]]
+		- [[#Implementation#(I) Precomputation step|(I) Precomputation step]]
+		- [[#Implementation#(II) Lookup step|(II) Lookup step]]
+- [[#Orthogonal PDBs|Orthogonal PDBs]]
+	- [[#Orthogonal PDBs#Pattern collections|Pattern collections]]
+	- [[#Orthogonal PDBs#Orthogonal patterns|Orthogonal patterns]]
+		- [[#Orthogonal patterns#Additivity|Additivity]]
+	- [[#Orthogonal PDBs#How to exploit orthogonal patterns|How to exploit orthogonal patterns]]
+		- [[#How to exploit orthogonal patterns#The cliques heuristic|The cliques heuristic]]
+		- [[#How to exploit orthogonal patterns#On the power of the cliques heuristic|On the power of the cliques heuristic]]
+- [[#Summary|Summary]]
+---
 ## Introduction
 Pattern databases are a method for designing abstraction functions $\alpha$ and for computing the associated heuristic functions.
 
@@ -15,14 +30,14 @@ Pattern databases are a method for designing abstraction functions $\alpha$ and 
 ## Projections and PDB heuristics
 
 >[!info] **Definition** (projection, PDB heuristic)
->Let $\Pi=(V,A,c,I,G)$ be an FDR planning task with state space $\Theta_{\prod}=(S,L,c,T,I,S^{G})$, and let $P\subseteq V$. For a partial assignment $\varphi$ to $P$. Let $S^{P}$ be the set of variable assignments to $P$.
+>Let $\Pi=(V,A,c,I,G)$ be an FDR planning task with state space $\Theta_{\Pi}=(S,L,c,T,I,S^{G})$, and let $P\subseteq V$. For a partial assignment $\varphi$ to $P$. Let $S^{P}$ be the set of variable assignments to $P$.
 >
 >The **projection $\pi_{P}$**$:S\to S^{P}$ is defined by *$\pi_{P}(s):=s\mid_{P}$*
 >
 >>[!tldr]
 >>$\pi_{P}$ maps two states $s_{1}$ and $s_{2}$ to the same abstract state iff they agree on all variables in $P$
 >
->$P$ is the **pattern** of $\pi_{P}$. The abstraction heuristic induced by $\pi_{P}$ on $\Theta_{\Pi}$ is a **pattern database heuristic**, short *PDB heuristic*. We write $h^{P}$ as a short-hand for $h^{\pi_{P}}$, and $\Theta^{P}_{\prod}$ or $\Theta^{P}$ as short-hands for $\Theta^{\pi_{P}}_{\prod}$
+>$P$ is the **pattern** of $\pi_{P}$. The abstraction heuristic induced by $\pi_{P}$ on $\Theta_{\Pi}$ is a **pattern database heuristic**, short *PDB heuristic*. We write $h^{P}$ as a short-hand for $h^{\pi_{P}}$, and $\Theta^{P}_{\Pi}$ or $\Theta^{P}$ as short-hands for $\Theta^{\pi_{P}}_{\Pi}$
 >
 >$h^{P}$ is stored in a lookup table called a **pattern database** (PDB).
 
