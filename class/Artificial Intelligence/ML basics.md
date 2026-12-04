@@ -3,6 +3,44 @@ Class: "[[Artificial Intelligence]]"
 Sem: WiSe 26/27
 ---
 ---
+## Index
+- [[#Introduction|Introduction]]
+- [[#ML concepts|ML concepts]]
+	- [[#ML concepts#Supervised learning|Supervised learning]]
+	- [[#ML concepts#Reinforcement learning (RL)|Reinforcement learning (RL)]]
+		- [[#Reinforcement learning (RL)#Setting|Setting]]
+		- [[#Reinforcement learning (RL)#Notes and terminology|Notes and terminology]]
+- [[#ML training|ML training]]
+	- [[#ML training#Loss functions|Loss functions]]
+		- [[#Loss functions#Regression|Regression]]
+		- [[#Loss functions#Classification|Classification]]
+	- [[#ML training#Gradient descent (adjusting weights)|Gradient descent (adjusting weights)]]
+		- [[#Gradient descent (adjusting weights)#Gradient descent in 1 dimension|Gradient descent in 1 dimension]]
+		- [[#Gradient descent (adjusting weights)#Gradient descent in multiple dimensions|Gradient descent in multiple dimensions]]
+		- [[#Gradient descent (adjusting weights)#Variants of gradient descent|Variants of gradient descent]]
+- [[#Feed-forward neural networks|Feed-forward neural networks]]
+	- [[#Feed-forward neural networks#Neurons|Neurons]]
+	- [[#Feed-forward neural networks#Activation functions ($g$)|Activation functions ($g$)]]
+	- [[#Feed-forward neural networks#Architectures and notation|Architectures and notation]]
+	- [[#Feed-forward neural networks#Capabilities of neural networks with $g$ = step|Capabilities of neural networks with $g$ = step]]
+	- [[#Feed-forward neural networks#Backpropagation|Backpropagation]]
+		- [[#Backpropagation#Notation and essentials|Notation and essentials]]
+		- [[#Backpropagation#Algorithm|Algorithm]]
+		- [[#Backpropagation#Derivation of the update rules|Derivation of the update rules]]
+			- [[#Derivation of the update rules#Output layer $L$|Output layer $L$]]
+			- [[#Derivation of the update rules#Layer $L-1$ (for reference)|Layer $L-1$ (for reference)]]
+- [[#Convolutional neural networks (CNN)|Convolutional neural networks (CNN)]]
+	- [[#Convolutional neural networks (CNN)#Image classification|Image classification]]
+	- [[#Convolutional neural networks (CNN)#Why not a fully connected network?|Why not a fully connected network?]]
+		- [[#Why not a fully connected network?#1. Locally connected|1. Locally connected]]
+		- [[#Why not a fully connected network?#2. Parameter sharing|2. Parameter sharing]]
+		- [[#Why not a fully connected network?#3. Multiple filters|3. Multiple filters]]
+	- [[#Convolutional neural networks (CNN)#Filter design|Filter design]]
+	- [[#Convolutional neural networks (CNN)#Activation maps|Activation maps]]
+	- [[#Convolutional neural networks (CNN)#CNN architecture|CNN architecture]]
+	- [[#Convolutional neural networks (CNN)#Feature extraction: visualizing convolution layers|Feature extraction: visualizing convolution layers]]
+- [[#Summary|Summary]]
+---
 ## Introduction
 
 >[!quote] Arthur Samuel, 1959
@@ -548,3 +586,161 @@ $$\frac{\partial L(W)}{\partial w_{i,j}} = \sum_{n_k \in \mathbf{n}_L} \Delta_k\
 
 >[!tip]
 >The two derivations have the same structure: chain rule, then each factor is replaced by its definition ($L_k$, $a = g(in)$, $in = \sum w\, a$) and derived. The only differences for layer $L-1$ are that the first part is replaced by the already known $\Delta_k$, and that we sum over all the output neurons because $n_j$ feeds all of them. Going further back (layer $L-2$, …) works the same way, re-using the $\Delta_j$.
+
+---
+## Convolutional neural networks (CNN)
+### Image classification
+![[Pasted image 20261203174715.png|554]]
+
+The task: given an image, return its class among a given set of discrete labels, e.g. $\{\text{dog}, \text{cat}, \text{truck}, \text{plane}, \dots\}$. So it is a **classification** problem.
+
+The difficulty is that the computer does not see a cat: it sees a big matrix of numbers (the pixel values). The input $\mathbf{x}$ is this matrix, and the network must learn to map it to the label "cat".
+
+### Why not a fully connected network?
+![[Pasted image 20261203174739.png|466]]
+
+In a fully connected network every hidden neuron is connected to every pixel, with a different weight for each link.
+
+>[!example]
+>- image $1000 \times 1000$ → $10^6$ pixels (input neurons)
+>- $10^4$ hidden units
+>- each hidden unit has $10^6$ input weights → $10^6 \cdot 10^4 = 10^{10}$ **parameters**
+>
+>Far too many weights to train, just for the first layer.
+
+CNNs reduce the number of parameters with three ideas, one after the other.
+
+#### 1. Locally connected
+![[Pasted image 20261203174807.png|499]]
+
+Each hidden neuron is connected only to a **small patch** of the image (e.g. $10 \times 10$ pixels), not to all of it. This makes sense because nearby pixels are related (they form edges, corners, textures), while a single pixel in a corner has little to do with one in the opposite corner.
+
+>[!example]
+>$1000 \times 1000$ image, $10^4$ hidden units, filter size $10 \times 10$ → each hidden unit has $100$ weights → $10^4 \cdot 100 = 10^6$ parameters
+
+#### 2. Parameter sharing
+![[Pasted image 20261203174831.png|406]]
+
+The statistics of an image are similar at different locations: an edge or an eye looks the same whether it is in the top-left corner or in the center. So there is no reason to learn different weights for different positions: the neurons looking at different patches **share the same weights**.
+
+This set of shared weights is called a **filter**. With one filter of size $10 \times 10$ there are only $100$ parameters, whatever the size of the image.
+
+>[!warning]
+>This is the exception mentioned for fully connected networks: in a CNN many links share the **same** weight (*weight sharing*), instead of each link having its own.
+
+>[!question] Quiz: should we learn different neurons for different image positions?
+>No. Anything can appear anywhere, i.e. the input data distribution is similar everywhere in the image (Einstein might be photographed in front of the Eiffel Tower, or on top of a tree, …). Hence parameters are shared across locations.
+
+#### 3. Multiple filters
+![[Pasted image 20261203174908.png|415]]
+
+A single filter can recognize only one kind of pattern (e.g. vertical edges). So we **learn multiple filters**, each one specialized in a different pattern.
+
+>[!example]
+>$1000 \times 1000$ image, $100$ filters of size $10 \times 10$ → $100 \cdot 100 = 10^4$ parameters
+
+| Approach                                   | Parameters (example) |
+| ------------------------------------------ | -------------------- |
+| fully connected                            | $10^{10}$            |
+| locally connected                          | $10^{6}$             |
+| locally connected + sharing, $100$ filters | $10^{4}$             |
+
+### Filter design
+![[Pasted image 20261203175028.png|287]]
+![[Pasted image 20261203175115.png|282]]
+
+A color image has 3 channels (red, green, blue), so it is a 3D block, e.g. $32 \times 32 \times 3$. The filter has the same depth as the image, e.g. $5 \times 5 \times 3$.
+
+- a filter is a vector $\mathbf{w}$ of $5 \cdot 5 \cdot 3 = 75$ **weights**
+- **convolve** the filter with the image: slide the filter position over the image, and compute one outcome number at each position
+- the outcome at each position is the **dot product** between the filter parameters $\mathbf{w}$ and the $5 \times 5 \times 3$ chunk $\mathbf{x}$ of the image:
+$$y = \mathbf{w}^T \mathbf{x}$$
+
+So at each position the filter does exactly what a neuron does: a weighted sum of its inputs. The difference is that the same weights $\mathbf{w}$ are used at every position.
+
+### Activation maps
+![[Pasted image 20261203175139.png|485]]
+
+- convolve (slide) the filter over **all** positions
+- the **activation map** contains the dot-product outcome at each position
+- here the activation map is $28 \times 28$, one point for each position where the filter can be placed: $32 - 5 + 1 = 28$ positions per dimension (numero delle possibili posizioni del filtro sopra l’immagine originale)
+
+The activation map shows **where** in the image the pattern of the filter was found: high values where the chunk looks like the filter, low values elsewhere.
+
+![[Pasted image 20261203175234.png|506]]
+
+- $K$ filters → $K$ activation maps
+- stacked together they form a **new image of depth $K$** (e.g. $6$ filters on a $32 \times 32 \times 3$ image → a $28 \times 28 \times 6$ block)
+
+This operation is a **convolution layer**. Its output is again an "image", so it can be the input of another convolution layer.
+
+>[!note] Capiamo
+>![[bangdesk.gif]]
+>**Pattern ≠ classification.** La classification è il compito finale ("questa immagine è un gatto"). I pattern (o *feature*) sono i pezzi intermedi che la rete riconosce lungo la strada: non può passare direttamente da un milione di pixel a "gatto", quindi ci arriva per gradi:
+>1. bordi e colori → "qui c'è una linea verticale" (un bordo è un punto dove la luminosità cambia bruscamente: verticale se cambia muovendosi in orizzontale lungo una riga)
+>2. forme semplici → più bordi combinati formano angoli, curve
+>3. parti di oggetti → più forme combinate formano un orecchio, un occhio, dei baffi
+>4. classificazione → "orecchie + occhi + baffi" → gatto
+>
+>I convolution layer trovano i pattern (**feature extraction**), i fully connected layer alla fine usano i pattern trovati per fare la **classification**.
+>
+>**Un filtro per pattern.** Ogni filtro impara a riconoscere un tipo di pattern, e la sua activation map dice dove quel pattern compare nell'immagine. Esempio 1D: immagine $(0, 0, 1, 1, 0)$, filtro $\mathbf{w} = (-1, 1)$ → activation map $(0, 1, 0, -1)$, cioè $1$ dove si passa da scuro a chiaro e $-1$ dove si passa da chiaro a scuro. È un rilevatore di bordi, e li trova in qualsiasi posizione con soli $2$ pesi (grazie al parameter sharing).
+>
+>Però:
+>- **non si decide a mano quali pattern** → si sceglie solo quanti filtri mettere (hyperparameter). Cosa riconosce ciascun filtro lo decide il training: i pesi partono casuali e la backpropagation li specializza nei pattern utili per classificare
+>- **i layer successivi lavorano sui pattern, non sui pixel** → i filtri del secondo layer si applicano alle activation maps del primo, quindi riconoscono combinazioni di pattern ("bordo verticale + bordo orizzontale" = angolo). Così i pattern diventano sempre più complessi layer dopo layer (vedi slide 42)
+>- **non sempre il pattern ha un nome** → quelli dei primi layer sono riconoscibili (bordi, colori), quelli dei layer profondi possono essere combinazioni senza un significato preciso per noi, ma utili alla rete per distinguere le classi
+
+### CNN architecture
+![[Pasted image 20261203175253.png|614]]
+
+- each **convolution layer** convolves several **filters** across the image
+- each filter produces an **activation map** of size $\leq$ image
+- the set of activation maps (they are stacked) is a new (processed) image → **feature extraction**
+- activation functions are applied after the convolution layers (optional)
+- **pooling layers** (e.g. filter using $\max$) reduce the image size and make the network more robust with respect to the exact position of features (optional)
+- **fully connected** hidden layers at the end perform the classification (optional)
+
+>[!info] Typical architecture
+>$$((\text{Conv} \to \text{ReLU})^{+} \to \text{Pool})^{+} \to \text{FC}^{+} \to \text{SoftMax}$$
+>where $^{+}$ means "one or more times".
+>- **Conv → ReLU** → extract features and apply the non-linearity
+>- **Pool** → shrink the image. E.g. max pooling with $2 \times 2$ windows keeps only the maximum of each window, halving width and height. A feature that moves by one pixel gives the same maximum, hence the robustness
+>- **FC** → a normal fully connected network that classifies, using the extracted features as input
+>- **SoftMax** → turns the outputs of the FC (numbers assigned to each possible class available) into probabilities $p_c$ (one per class, summing to $1$), as needed for the classification loss
+
+So a CNN is made of two parts: the convolution and pooling layers **extract features** from the image, and the fully connected layers **classify** based on those features. All the weights (filters and FC weights) are trained together with backpropagation.
+
+### Feature extraction: visualizing convolution layers
+![[Pasted image 20261203175325.png|300]]
+![[Pasted image 20261203175347.png|554]]
+![[Pasted image 20261203175403.png|466]]
+![[Pasted image 20261203175419.png|465]]
+![[Pasted image 20261203175435.png|501]]
+
+For each filter, the slides show the top-9 image chunks (from validation images) with the highest value in its activation map, i.e. what "activates" that filter the most:
+- **layer 1** → simple patterns: colors, edges with different orientations
+- **layer 2** → combinations of edges: corners, stripes, simple textures
+- **layer 3** → more complex textures and shapes (grids, text, circles)
+- **layers 4–5** → parts of objects and whole objects (dog faces, wheels, birds, people)
+
+Each layer combines the features of the previous one, so across layers the network learns to compose primitive features into complex ones. Nobody tells the network to look for edges or faces: the filters are learned from the data.
+
+---
+## Summary
+- **Machine learning** is a highly prominent sub-area of AI, concerned with giving computers the ability to learn without being explicitly programmed
+- **ML models** are function representations with trainable weights. **Supervised learning** learns from a set of input/output samples, **reinforcement learning** learns from a set of action/reward samples
+- **(Mean) squared error** is a popular **loss function**, and a popular method to adjust weights is **gradient descent**
+- **Feed-forward neural networks** consist of a series of fully connected neuron layers. They are trained by **backpropagation**, propagating the loss gradients backwards through the network
+- **Convolutional neural networks** convolve several small **filters** over an input image, and across layers learn to compose primitive image features into complex ones
+
+>[!question]- Quiz: how does the concept of "ML model" fit with symbolic vs. subsymbolic AI?
+>Recall from chapter 1: *symbolic* (model-driven) AI uses a conceptual, human-readable model of world behavior; *subsymbolic* (data-driven) AI fits function parameters to world behavior data.
+>
+>An "ML model", differently from a model in symbolic AI, is not a human-readable statement like $v = a \cdot t$: it is some representation of a function (e.g. a neural network) whose weights will be learned. These function representations are still called "models": research terminology is complicated, and not streamlined across different sub-communities.
+
+>[!question]- Quiz: what does $(\mathbf{y}_t)_d$ mean in $L_t(W) := \sum_d ((\mathbf{y}_t)_d - f(\mathbf{x}_t, W)_d)^2$?
+>The $d$-th element of the $t$-th training data vector. $\mathbf{y}_t$ is the $t$-th training data vector; rewriting it as $\mathbf{y} := \mathbf{y}_t$, $\mathbf{y}_d$ is the $d$-th element of the vector.
+
+>[!question]- Quiz: can a single neuron with a step function represent XOR?
+>No. Only linearly separable functions can be represented (see [[#Capabilities of neural networks with $g$ = step]]).

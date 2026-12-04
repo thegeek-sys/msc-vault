@@ -52,8 +52,8 @@ Sem: WiSe 26/27
 - [ ] Algoritmo NPSPACE per PlanEx: indovina le azioni e conta fino a 2^|P|
 
 **Cap. 7 – Forward/backward**
-- [ ] Forward search
-- [ ] Backward search con la regressione, in versione STRIPS e FDR
+- [x] Forward search
+- [x] Backward search con la regressione, in versione STRIPS e FDR
 
 **Cap. 8 – Critical-path heuristics**
 - [ ] Programmazione dinamica iterativa per $h^m$

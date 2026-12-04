@@ -7,8 +7,9 @@
 - [[Delete relaxation heuristics|Symbolic planning: Delete relaxation heuristics]]
 - [[Abstraction heuristics|Symbolic planning: Abstraction heuristics]]
 - [[Pattern Database heuristics|Symbolic planning: Pattern database heuristics]]
-
 - [[ML basics]]
+- [[Learning|Symbolic planning: Learning]]
+- 
 
 - [[Artificial Intelligence/cheatsheet]]
 - 
