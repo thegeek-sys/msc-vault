@@ -99,13 +99,13 @@ b = branching factor · d = profondità del goal più vicino · m = profondità 
 
 ## Algoritmi per calcolare euristiche (non sono ricerche)
 
-| alg | cosa calcola | costo | note |
-| --- | --- | --- | --- |
-| Greedy relaxed planning (Cap. 9) | esiste un piano rilassato? | polinomiale | sound, complete; ogni azione al più una volta |
-| Punto fisso h^max / h^add (Cap. 9) | h^max, h^add | polinomiale | h^max admissible, h^add no |
-| Relaxed plan extraction (Cap. 9) | h^FF | polinomiale | richiede best-supporter closed e well-founded; sound, non ottimo (h^FF ≥ h⁺) |
-| Dynamic programming h^m (Cap. 8) | h^m | polinomiale per m fissato (\|P\|^m) | admissible; h¹ = h^max |
-| Costruzione PDB (Cap. 11) | h^P | BFS in avanti sullo spazio proiettato + distanze dal goal | precalcolo; lookup O(k) con hash perfetto |
+| alg                                | cosa calcola               | costo                                                     | note                                                                         |
+| ---------------------------------- | -------------------------- | --------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Greedy relaxed planning (Cap. 9)   | esiste un piano rilassato? | polinomiale                                               | sound, complete; ogni azione al più una volta                                |
+| Punto fisso h^max / h^add (Cap. 9) | h^max, h^add               | polinomiale                                               | h^max admissible, h^add no                                                   |
+| Relaxed plan extraction (Cap. 9)   | h^FF                       | polinomiale                                               | richiede best-supporter closed e well-founded; sound, non ottimo (h^FF ≥ h⁺) |
+| Dynamic programming h^m (Cap. 8)   | h^m                        | polinomiale per m fissato (\|P\|^m)                       | admissible; h¹ = h^max                                                       |
+| Costruzione PDB (Cap. 11)          | h^P                        | BFS in avanti sullo spazio proiettato + distanze dal goal | precalcolo; lookup O(k) con hash perfetto                                    |
 
 >[!warning] A\* vs. A\* reopen
 >![[Pasted image 20261201232943.png]]
