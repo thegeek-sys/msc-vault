@@ -14,101 +14,241 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "class/Security/Security.md",
+                "file": "class/Artificial Intelligence/Artificial Intelligence.md",
                 "mode": "source",
                 "source": false
               },
               "pinned": true,
               "icon": "lucide-file",
-              "title": "Security"
+              "title": "Artificial Intelligence"
             }
           },
           {
-            "id": "a6a3f265997114fe",
+            "id": "21c3ef3cd4163a6d",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "class/Security/Malware.md",
+                "file": "class/Artificial Intelligence/Heuristic search.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Malware"
+              "title": "Heuristic search"
             }
           },
           {
-            "id": "49c09f7b44186070",
+            "id": "4c841ac5dab24642",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "class/Security/Trusted computing.md",
+                "file": "class/Artificial Intelligence/ML basics.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Trusted computing"
+              "title": "ML basics"
             }
           },
           {
-            "id": "21ea35905495ed9b",
+            "id": "de7bc0c6c420ca24",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "class/Security/Finding bugs.md",
-                "mode": "source",
+                "file": "class/Artificial Intelligence/Symbolic planning/Pattern Database heuristics.md",
+                "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Finding bugs"
+              "title": "Pattern Database heuristics"
             }
           },
           {
-            "id": "a6475898f60e1561",
+            "id": "fd9f261682cc5614",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "class/Security/Mitigations and memory safety.md",
-                "mode": "source",
+                "file": "class/Artificial Intelligence/Symbolic planning/Abstraction heuristics.md",
+                "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Mitigations and memory safety"
+              "title": "Abstraction heuristics"
             }
           },
           {
-            "id": "2b5aeccf5b9d91c1",
+            "id": "85e33148a671bd1c",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "class/Security/Code reuse and defenses.md",
+                "file": "class/Artificial Intelligence/Symbolic planning/Learning.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Code reuse and defenses"
+              "title": "Learning"
             }
           },
           {
-            "id": "9dad7f403eb4b59d",
+            "id": "034e2b7c0fb5a9ba",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "class/Security/Memory Corruption.md",
+                "file": "class/Artificial Intelligence/Symbolic planning/Symbolic planning.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Memory Corruption"
+              "title": "Symbolic planning"
+            }
+          },
+          {
+            "id": "89eb1093e31ce1a5",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Artificial Intelligence/cheatsheet.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "cheatsheet"
+            }
+          },
+          {
+            "id": "7019a501ab3b64fb",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "class/Artificial Intelligence/ML basics.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "ML basics"
+            }
+          },
+          {
+            "id": "9653d04976499b0c",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "class/Artificial Intelligence/Symbolic planning/Formalisms.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Formalisms"
+            }
+          },
+          {
+            "id": "aa0e46a09387a234",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "class/Artificial Intelligence/Sparse search.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Sparse search"
+            }
+          },
+          {
+            "id": "7acda3b722dc7bfe",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "class/Artificial Intelligence/Symbolic planning/Pattern Database heuristics.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Pattern Database heuristics"
+            }
+          },
+          {
+            "id": "6a79661d2716fd2d",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "class/Artificial Intelligence/Symbolic planning/Delete relaxation heuristics.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Delete relaxation heuristics"
+            }
+          },
+          {
+            "id": "cd5619834f0b70dd",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "class/Artificial Intelligence/Symbolic planning/Critical-Path heuristics.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Critical-Path heuristics"
+            }
+          },
+          {
+            "id": "0d6731998fffb3a2",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "class/Artificial Intelligence/Symbolic planning/Heuristic search basis.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Heuristic search basis"
+            }
+          },
+          {
+            "id": "94f5a71e4c3f623b",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "flet-notes/2026-11-10-ai.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "2026-11-10-ai"
+            }
+          },
+          {
+            "id": "2fe99bf73da978f6",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "flet-notes/2026-12-03-ai.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "2026-12-03-ai"
             }
           }
         ],
-        "currentTab": 1
+        "currentTab": 7
       }
     ],
     "direction": "vertical"
@@ -142,7 +282,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "pepper",
+                "query": "tag:#expansions",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -185,7 +325,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "class/Security/Security.md",
+                "file": "class/Artificial Intelligence/Symbolic planning/Delete relaxation heuristics.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -278,31 +418,31 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "a6a3f265997114fe",
+  "active": "89eb1093e31ce1a5",
   "lastOpenFiles": [
+    "class/Artificial Intelligence/ML basics.md",
+    "class/Artificial Intelligence/Heuristic search.md",
+    "class/Artificial Intelligence/Symbolic planning/Abstraction heuristics.md",
+    "Artificial Intelligence/cheatsheet.md",
+    "class/Artificial Intelligence/Artificial Intelligence.md",
+    "class/Artificial Intelligence/Symbolic planning/Pattern Database heuristics.md",
+    "class/Security/Malware.md",
     "files/Pasted image 20261204193044.png",
     "files/Pasted image 20261204192542.png",
     "files/Pasted image 20261204190022.png",
-    "class/Security/Malware.md",
     "class/Security/Security.md",
     "class/Security/Finding bugs.md",
     "class/Security/Trusted computing.md",
-    "class/Artificial Intelligence/Symbolic planning/Pattern Database heuristics.md",
-    "class/Artificial Intelligence/Artificial Intelligence.md",
-    "class/Artificial Intelligence/Symbolic planning/Abstraction heuristics.md",
     "class/Artificial Intelligence/Symbolic planning/Learning.md",
     "class/Artificial Intelligence/Symbolic planning/Delete relaxation heuristics.md",
-    "Artificial Intelligence/cheatsheet.md",
     "class/Artificial Intelligence/Symbolic planning/Symbolic planning.md",
     "files/Pasted image 20261203212602.png",
     "files/Pasted image 20261203212059.png",
     "files/Pasted image 20261203210851.png",
     "files/Pasted image 20261203210122.png",
     "files/Pasted image 20261203205854.png",
-    "class/Artificial Intelligence/ML basics.md",
     "files/Pasted image 20261203203301.png",
     "files/Pasted image 20261203203206.png",
-    "files/Pasted image 20261203202123.png",
     "class/Artificial Intelligence/Symbolic planning/Critical-Path heuristics.md",
     "class/Artificial Intelligence/Symbolic planning/Formalisms.md",
     "class/Artificial Intelligence/Symbolic planning/Heuristic search basis.md",
@@ -312,7 +452,6 @@
     "class/Artificial Intelligence/PLACEHOLDER slide 27 - AND, OR, NOT neurons.md",
     "class/Artificial Intelligence/PLACEHOLDER slide 24 - neuron diagram.md",
     "class/Artificial Intelligence/Sparse search.md",
-    "class/Artificial Intelligence/Heuristic search.md",
     "class/Artificial Intelligence/Basics, and Blind Search.md",
     "Artificial Intelligence",
     "class/Security/Untitled 1.md",

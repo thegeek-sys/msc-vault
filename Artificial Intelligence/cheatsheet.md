@@ -72,3 +72,50 @@ Sem: WiSe 26/27
 - [ ] Costruzione della PDB (computePDB): proiezione sintattica, ricerca completa in avanti, poi Dijkstra all'indietro dai goal
 - [ ] Lookup della PDB con perfect hash
 - [ ] Canonical (cliques) heuristic: compatibility graph, poi cricche massimali, poi il massimo delle somme
+
+- **espansione** → il goal test si fa sul nodo estratto dalla open list (prima di espanderlo)
+- **generazione** → il goal test si fa sui figli appena generati
+- **chiamata** (DFS/DLS/IDS ricorsivi) → il goal test si fa sul nodo all'ingresso della chiamata ricorsiva
+- profondità = numero di azioni dalla radice (radice a profondità 0), come in Cap. 3 slide 37
+
+## Algoritmi di ricerca
+
+| alg                    | metodo                                                    | goal test                                             | cost update                                      | duplicati                   | complete                                                           | optimal                                    | tempo           | spazio          |
+| ---------------------- | --------------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------ | --------------------------- | ------------------------------------------------------------------ | ------------------------------------------ | --------------- | --------------- |
+| DFS                    | LIFO (ricorsivo)                                          | chiamata                                              | -                                                | nessuno (tree search)       | no (sì se aciclico o con cycle check)                              | no                                         | O(b^m)          | O(b·m)          |
+| DLS                    | DFS con limite l                                          | chiamata (nodi a prof. l testati ma non espansi)      | -                                                | nessuno                     | no                                                                 | no                                         | O(b^l)          | O(b·l)          |
+| IDS                    | DLS con l = 0, 1, 2, …                                    | chiamata                                              | -                                                | nessuno                     | sì (b finito)                                                      | sì (unit cost)                             | O(b^d)          | O(b·d)          |
+| BFS                    | FIFO                                                      | generazione (I testato prima del loop)                | -                                                | open ∪ closed               | sì (b finito)                                                      | sì (unit cost)                             | O(b^d)          | O(b^d)          |
+| UCS                    | minimo g (= Dijkstra)                                     | espansione                                            | sì (replace in open)                             | open ∪ closed               | sì (b finito, c ≥ ε > 0)                                           | sì                                         | O(b^(1+⌊g*/ε⌋)) | O(b^(1+⌊g*/ε⌋)) |
+| Bidirezionale (citata) | BFS avanti + BFS indietro                                 | quando le due ricerche si incontrano                  | -                                                | -                           | sì (BFS in entrambe)                                               | sì (unit cost)                             | O(b^(d/2))      | O(b^(d/2))      |
+| GBFS                   | minimo h                                                  | espansione                                            | no                                               | open ∪ closed               | sì (state space finito)                                            | no (nemmeno con h = h*)                    | -               | -               |
+| A*                     | minimo g+h                                                | espansione                                            | sì (solo nodi in open)                           | open ∪ closed, no reopening | sì (state space finito)                                            | sì (h consistent e goal-aware)             | -               | -               |
+| A* reopen              | minimo g+h                                                | espansione                                            | sì (anche stati in closed, che vengono riaperti) | open ∪ closed + reopening   | sì                                                                 | sì (h admissible)                          | -               | -               |
+| A* senza dup. elim.    | minimo g+h                                                | espansione                                            | -                                                | nessuno (tree search)       | sì (c ≥ ε > 0)                                                     | sì (h admissible)                          | -               | -               |
+| Hill-Climbing          | figlio con h minima (tie-break casuale), commit greedy    | sul figlio scelto, prima di spostarsi (≈ generazione) | -                                                | nessuno                     | no                                                                 | no                                         | -               | -               |
+| MCTS                   | select → expand → rollout → update (tree policy, es. UCT) | stato terminale nel rollout                           | media dei reward (Q, N)                          | - (albero)                  | sì nel limite, se Select garantisce la convergenza dei Q (es. UCT) | sì nel limite (stessa condizione); anytime | -               | -               |
+
+b = branching factor · d = profondità del goal più vicino · m = profondità massima · l = limite · g* = costo ottimo · ε = costo minimo di un'azione
+
+## Algoritmi per calcolare euristiche (non sono ricerche)
+
+| alg | cosa calcola | costo | note |
+| --- | --- | --- | --- |
+| Greedy relaxed planning (Cap. 9) | esiste un piano rilassato? | polinomiale | sound, complete; ogni azione al più una volta |
+| Punto fisso h^max / h^add (Cap. 9) | h^max, h^add | polinomiale | h^max admissible, h^add no |
+| Relaxed plan extraction (Cap. 9) | h^FF | polinomiale | richiede best-supporter closed e well-founded; sound, non ottimo (h^FF ≥ h⁺) |
+| Dynamic programming h^m (Cap. 8) | h^m | polinomiale per m fissato (\|P\|^m) | admissible; h¹ = h^max |
+| Costruzione PDB (Cap. 11) | h^P | BFS in avanti sullo spazio proiettato + distanze dal goal | precalcolo; lookup O(k) con hash perfetto |
+
+>[!warning] A\* vs. A\* reopen
+>![[Pasted image 20261201232943.png]]
+>![[Pasted image 20261201232743.png]]
+>
+>A* reopen can reopen a node if its g value is lower than the one used when we expanded the node.
+>Con h consistent il reopening non scatta mai: il primo percorso con cui uno stato viene espanso è già ottimo.
+
+>[!warning] IDS goal test
+>Il goal test avviene all'ingresso della chiamata ricorsiva, prima del controllo `limit = 0`.
+>Con `limit = l` vengono testati tutti i nodi a profondità ≤ l (radice a profondità 0); quelli a profondità esattamente l sono testati ma **non espansi**, quindi i loro figli non vengono mai generati.
+>Un goal raggiungibile con d azioni viene trovato all'iterazione `limit = d`.
+>(Se si contano i livelli dell'albero partendo da 1, il goal "al livello d+1" viene trovato con `limit = d`: è solo una differenza di convenzione, non un goal test alla generazione.)
