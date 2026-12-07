@@ -109,7 +109,7 @@ where:
 ## Example approach
 - **generalization level** → fixed instance (per-task)
 - **teacher planner** → GBFS with $h^{FF}$ 
-- **training data generation** → random walk from the initial state $I$ to some state $s$ (this only produces a varied starting state, the goal $G$ stays the same), run the teacher planner from $s$ to $G$, select all states $s_i$ along the plan found, with $v_i$ = remaining plan length (cost of the plan from $s_i$ to $G$)
+- **training data generation** → random walk from the initial state $I$ to some state $s$ (this only produces a varied starting state, the goal $G$ stays the same), run the teacher planner from $s$ to $G$, select all states $s_i$ along the plan found, with $v_i$ = remaining plan length (cost of the plan from $s_i$ to $G$); this corresponds to “entire-plan” in [[#Training data selection]].
 - **model** → $h^{NN}$, a feed-forward NN. The input is a vector of Booleans (the facts of the state, $1$ if true and $0$ if false). The hidden layer sizes scale in equal steps from $|\text{input}|$ to $|\text{output}|$
 - **loss** → mean squared error, in mini-batch training (for all output representations, see next section)
 - **evaluation** → in terms of **coverage**, i.e. the percentage of benchmark tasks solved by search using the learned heuristic
