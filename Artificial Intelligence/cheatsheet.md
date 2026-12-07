@@ -119,3 +119,119 @@ b = branching factor · d = profondità del goal più vicino · m = profondità 
 >Con `limit = l` vengono testati tutti i nodi a profondità ≤ l (radice a profondità 0); quelli a profondità esattamente l sono testati ma **non espansi**, quindi i loro figli non vengono mai generati.
 >Un goal raggiungibile con d azioni viene trovato all'iterazione `limit = d`.
 >(Se si contano i livelli dell'albero partendo da 1, il goal "al livello d+1" viene trovato con `limit = d`: è solo una differenza di convenzione, non un goal test alla generazione.)
+
+
+
+
+# Backpropagation: esempio numerico
+
+![[Pasted image 20261207123021.png]]
+
+> [!info] Obiettivo Calcolare $\dfrac{\partial L}{\partial w_{i,j}}$ per un peso **hidden** e vedere perché serve sommare sui neuroni $k_1, k_2$ del layer successivo.
+
+## Impostazione
+
+| cosa        | valore                                                       |
+| ----------- | ------------------------------------------------------------ |
+| input       | $a_i = 1$                                                    |
+| pesi        | $w_{i,j} = 0.5 \quad w_{j,k_1} = 0.8 \quad w_{j,k_2} = -0.4$ |
+| target      | $y_{k_1} = 1 \quad y_{k_2} = 0$                              |
+| attivazione | $g = \sigma, \quad g'(x) = \sigma(x)\,(1-\sigma(x))$         |
+| loss        | $L = (y_{k_1} - a_{k_1})^2 + (y_{k_2} - a_{k_2})^2$          |
+
+---
+
+## Passo 1: forward pass
+
+Si calcolano tutte le attivazioni, dall'input verso l'output.
+
+**Neurone $j$** $$in_j = w_{i,j}\, a_i = 0.5 \cdot 1 = 0.5 \qquad a_j = \sigma(0.5) = 0.6225$$
+
+**Neurone $k_1$** $$in_{k_1} = w_{j,k_1}\, a_j = 0.8 \cdot 0.6225 = 0.498 \qquad a_{k_1} = \sigma(0.498) = 0.622$$
+
+**Neurone $k_2$** $$in_{k_2} = w_{j,k_2}\, a_j = -0.4 \cdot 0.6225 = -0.249 \qquad a_{k_2} = \sigma(-0.249) = 0.438$$
+
+**Loss** $$L = (1 - 0.622)^2 + (0 - 0.438)^2 = 0.143 + 0.192 = 0.3348$$
+
+> [!note] $k_1$ dovrebbe dare 1 ma dà 0.622 (troppo basso). $k_2$ dovrebbe dare 0 ma dà 0.438 (troppo alto).
+
+---
+
+## Passo 2: backward sull'output layer ($\Delta_k$)
+
+$$\Delta_k = -2\,(y_k - a_k)\cdot g'(in_k)$$
+
+Derivate della sigmoide: $$g'(in_{k_1}) = 0.622\,(1-0.622) = 0.2351 \qquad g'(in_{k_2}) = 0.438\,(1-0.438) = 0.2462$$
+
+Quindi: $$\Delta_{k_1} = -2\,(1 - 0.622)\cdot 0.2351 = -0.1778$$ $$\Delta_{k_2} = -2\,(0 - 0.438)\cdot 0.2462 = +0.2157$$
+
+> [!tip] Segno di $\Delta$ $\Delta_{k_1} < 0$ significa che $a_{k_1}$ deve **salire**. $\Delta_{k_2} > 0$ significa che $a_{k_2}$ deve **scendere**.
+
+---
+
+## Passo 3: backward sul layer hidden ($\Delta_j$)
+
+Qui si vede la **dipendenza dal layer successivo**.
+
+$$\Delta_j = g'(in_j)\cdot \sum_{k} w_{j,k}\,\Delta_k = g'(in_j)\cdot\big(w_{j,k_1}\,\Delta_{k_1} + w_{j,k_2}\,\Delta_{k_2}\big)$$
+
+Un termine per ogni freccia che **esce** da $j$:
+
+|strada|calcolo|contributo|
+|---|---|---|
+|$j \to k_1$|$0.8 \cdot (-0.1778)$|$-0.1422$|
+|$j \to k_2$|$-0.4 \cdot 0.2157$|$-0.0863$|
+|**somma**||$-0.2285$|
+
+$$g'(in_j) = 0.6225\,(1 - 0.6225) = 0.2350$$
+
+$$\Delta_j = 0.2350 \cdot (-0.2285) = -0.0537$$
+
+> [!important] La dipendenza Senza $\Delta_{k_1}$ e $\Delta_{k_2}$ (passo 2), $\Delta_j$ non si può calcolare. Per questo si procede **dall'output verso l'input**: ogni layer riusa i $\Delta$ del layer dopo.
+
+---
+
+## Passo 4: gradiente del peso
+
+$$\frac{\partial L}{\partial w_{i,j}} = a_i \cdot \Delta_j = 1 \cdot (-0.0537) = -0.0537$$
+
+Per confronto, i gradienti dei pesi verso l'output (una sola strada, nessuna somma): $$\frac{\partial L}{\partial w_{j,k_1}} = a_j\,\Delta_{k_1} = 0.6225\cdot(-0.1778) = -0.1106$$ $$\frac{\partial L}{\partial w_{j,k_2}} = a_j\,\Delta_{k_2} = 0.6225\cdot 0.2157 = +0.1343$$
+
+---
+
+## Interpretazione
+
+Entrambi i contributi sono negativi, quindi **tutte e due le strade chiedono di aumentare** $w_{i,j}$ (e quindi $a_j$):
+
+- **strada $k_1$**: $w_{j,k_1} > 0$, quindi se $a_j$ sale sale anche $a_{k_1}$, che si avvicina a 1 ✔
+- **strada $k_2$**: $w_{j,k_2} < 0$, quindi se $a_j$ sale $a_{k_2}$ scende, e si avvicina a 0 ✔
+
+> [!question] E se le strade fossero in disaccordo? Se un contributo fosse positivo e l'altro negativo, la somma farebbe un **compromesso** tra le due richieste. Per questo bisogna sommarle tutte: ogni strada da $j$ alla loss conta.
+
+---
+
+## Verifica numerica
+
+Aumento $w_{i,j}$ da $0.5$ a $0.51$ e rifaccio il forward pass:
+
+$$L_{\text{nuova}} = 0.33427 \qquad \Delta L_{\text{reale}} = -0.000536$$ $$\Delta L_{\text{previsto}} = 0.01 \cdot \frac{\partial L}{\partial w_{i,j}} = 0.01 \cdot (-0.0537) = -0.000537 \;\checkmark$$
+
+---
+
+## Passo 5: aggiornamento dei pesi ($\alpha = 0.1$)
+
+$$w \leftarrow w - \alpha \cdot \frac{\partial L}{\partial w}$$
+
+Tutti i pesi vengono aggiornati **insieme**, usando i gradienti calcolati con i pesi vecchi:
+
+$$w_{i,j} \leftarrow 0.5 - 0.1\cdot(-0.0537) = 0.5054$$ $$w_{j,k_1} \leftarrow 0.8 - 0.1\cdot(-0.1106) = 0.8111$$ $$w_{j,k_2} \leftarrow -0.4 - 0.1\cdot(0.1343) = -0.4134$$
+
+---
+
+## Riassunto
+
+1. **Forward**: calcolo $in$ e $a$ per ogni neurone
+2. **Backward output**: $\Delta_k = -2(y_k - a_k)\, g'(in_k)$
+3. **Backward hidden**: $\Delta_j = g'(in_j)\sum_k w_{j,k}\Delta_k$, con la somma sulle frecce uscenti da $j$
+4. **Gradienti**: $\dfrac{\partial L}{\partial w_{\text{da},\text{a}}} = a_{\text{da}} \cdot \Delta_{\text{a}}$
+5. **Update**: tutti i pesi insieme, $w \leftarrow w - \alpha\,\dfrac{\partial L}{\partial w}$

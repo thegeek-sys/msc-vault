@@ -24,13 +24,13 @@
             }
           },
           {
-            "id": "448bbda4d049219f",
+            "id": "38dbf8770751e97d",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
                 "file": "class/Artificial Intelligence/ML basics.md",
-                "mode": "preview",
+                "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
@@ -418,14 +418,16 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "448bbda4d049219f",
+  "active": "38dbf8770751e97d",
   "lastOpenFiles": [
+    "Artificial Intelligence/cheatsheet.md",
+    "files/Pasted image 20261207123021.png",
+    "class/Artificial Intelligence/ML basics.md",
+    "files/Pasted image 20261207122719.png",
+    "class/Artificial Intelligence/Artificial Intelligence.md",
+    "class/Artificial Intelligence/Symbolic planning/Delete relaxation heuristics.md",
     "flet-notes/2026-11-10-ai.md",
     "flet-notes/2026-12-03-ai.md",
-    "class/Artificial Intelligence/ML basics.md",
-    "class/Artificial Intelligence/Artificial Intelligence.md",
-    "Artificial Intelligence/cheatsheet.md",
-    "class/Artificial Intelligence/Symbolic planning/Delete relaxation heuristics.md",
     "class/Artificial Intelligence/Symbolic planning/Symbolic planning.md",
     "class/Artificial Intelligence/Heuristic search.md",
     "class/Artificial Intelligence/Symbolic planning/Abstraction heuristics.md",
@@ -443,8 +445,6 @@
     "files/Pasted image 20261203210851.png",
     "files/Pasted image 20261203210122.png",
     "files/Pasted image 20261203205854.png",
-    "files/Pasted image 20261203203301.png",
-    "files/Pasted image 20261203203206.png",
     "class/Artificial Intelligence/Symbolic planning/Critical-Path heuristics.md",
     "class/Artificial Intelligence/Symbolic planning/Formalisms.md",
     "class/Artificial Intelligence/Symbolic planning/Heuristic search basis.md",

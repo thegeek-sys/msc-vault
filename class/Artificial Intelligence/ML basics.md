@@ -464,6 +464,13 @@ The update rule has the same shape in every layer: $w_{i,j} \leftarrow w_{i,j} -
 >The $\Delta_k$ are already computed for the output layer, so they are simply re-used: this is the "backpropagation".
 >
 >This is also why $g$ must have a useful derivative: $g'$ appears in every $\Delta$, and with the step function it would be $0$.
+>
+>>[!info] Capiamo
+>>![[bangdesk.gif]]
+>>
+>>sommi sui neuroni del **layer successivo** a cui $n_j$ è collegato. I neuroni del layer di $n_j$ non c'entrano. In una rete fully connected $n_j$ è collegato a _tutti_ i neuroni del layer dopo, per questo la somma è su tutto quel layer.
+>>
+>>![[Pasted image 20261207122719.png|400]]
 
 >[!example]- Why backpropagation is efficient
 >All the derivatives have to be computed anyway (one per weight). What backpropagation changes is **how much each one costs**: without it, every derivative is computed from scratch along the whole path from the weight to the output. With it, the part of the path shared by many weights is computed only once, and each derivative then costs a single multiplication.
