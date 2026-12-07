@@ -187,11 +187,18 @@ Now both the prediction and the correct answer are vectors of numbers, so we can
 
 >[!info] **Definition** (Cross-entropy error)
 >$$L_t(W) := -\sum_{c} \Big( y_c \log(p_c) + (1 - y_c) \log(1 - p_c) \Big)$$
->where $y_c \in \{0, 1\}$ indicates whether $c$ is the correct class.
+>where $y_c \in \{0, 1\}$ indicates whether $c$ is the correct class. The $\log$ of any number $x$ s.t. $0\leq x\leq 1$ is negative, so the $-$ (minus) in front of the summation makes the functions positive. 
 >
 >For the correct class ($y_c = 1$) only $-\log(p_c)$ remains, which is large when $p_c$ is close to $0$.
 >
 >For the wrong classes ($y_c = 0$) only $-\log(1 - p_c)$ remains, which is large when $p_c$ is close to $1$. So the loss punishes the model for being confident in the wrong answer.
+
+>[!info] Capiamo
+>![[bangdesk.gif]]
+>
+>La cross-entropy tratta gli output come **probabilità**: minimizzarla equivale a massimizzare la probabilità che il modello assegna alle etichette corrette (maximum likelihood).
+>
+>Lo squared error nasce invece per la **regressione**, dove l'output è un numero continuo e "quanto sei lontano" ha senso in modo lineare.
 
 >[!example]
 >Classes cat, dog, bird. The correct class is dog, so $y = (0, 1, 0)$.
