@@ -472,31 +472,6 @@ The update rule has the same shape in every layer: $w_{i,j} \leftarrow w_{i,j} -
 >>
 >>![[Pasted image 20261207122719.png|400]]
 
->[!example]- Why backpropagation is efficient
->All the derivatives have to be computed anyway (one per weight). What backpropagation changes is **how much each one costs**: without it, every derivative is computed from scratch along the whole path from the weight to the output. With it, the part of the path shared by many weights is computed only once, and each derivative then costs a single multiplication.
->
->**Chain of 4 layers**: one neuron per layer, activations $a_0$ (input) to $a_4$ (output), weight $w_l$ on the link entering the $l$-th neuron. For simplicity $g' = 1$. With the chain rule:
->$$
->\begin{align}
->\frac{\partial L}{\partial w_4} &= a_3 \cdot \underbrace{\Delta_4}_{\text{output error}} \\
->\frac{\partial L}{\partial w_3} &= a_2 \cdot \underbrace{w_4 \cdot \Delta_4}_{\Delta_3} \\
->\frac{\partial L}{\partial w_2} &= a_1 \cdot \underbrace{w_3 \cdot w_4 \cdot \Delta_4}_{\Delta_2} \\
->\frac{\partial L}{\partial w_1} &= a_0 \cdot \underbrace{w_2 \cdot w_3 \cdot w_4 \cdot \Delta_4}_{\Delta_1}
->\end{align}
->$$
->
->Each underbraced part **contains the previous one**: $\Delta_3 = w_4 \cdot \Delta_4$, $\Delta_2 = w_3 \cdot \Delta_3$, $\Delta_1 = w_2 \cdot \Delta_2$.
->- **without re-use** → $4$ multiplications for $w_1$, $3$ for $w_2$, $2$ for $w_3$, $1$ for $w_4$. But the product $w_3 \cdot w_4 \cdot \Delta_4$ is computed both for $w_2$ and for $w_1$: repeated work. With $L$ layers the total grows like $L^2/2$
->- **with backpropagation** → start from the output: each $\Delta$ costs one multiplication, because the next one is already available. Each derivative is then $a \cdot \Delta$, one more multiplication. The total grows like $2L$
->
->With $100$ layers: about $5000$ multiplications without re-use, about $200$ with backpropagation.
->
->**In real networks the saving is much bigger.** Every neuron is connected to all the neurons of the next layer, so from a weight to the output there are many paths, not just one. With $10$ neurons per layer and $5$ layers, there are $10^4$ different paths from a first-layer neuron to the output, and the number grows **exponentially** with depth. Naive chain rule would have to sum the contribution of every path, for every weight.
->
->Backpropagation never enumerates the paths: the $\Delta$ of a neuron already summarizes, in a single number, the contribution of all the paths from that neuron to the output, and computing it only needs the $\Delta$s of the next layer. So the total cost is proportional to the **number of weights**, about the same as a forward pass.
->
->It is the same principle as dynamic programming: don't recompute what has already been computed.
-
 #### Algorithm
 
 >[!important] Pseudocode
