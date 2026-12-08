@@ -9,7 +9,7 @@
 - [[Pattern Database heuristics|Symbolic planning: Pattern database heuristics]]
 - [[ML basics]]
 - [[Learning|Symbolic planning: Learning]]
-- 
+- [[Formalisms and search|MDPs: Formalisms and search]]
 
 - [[Artificial Intelligence/cheatsheet]]
 - 
