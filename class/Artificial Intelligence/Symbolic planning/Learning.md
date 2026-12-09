@@ -3,6 +3,33 @@ Class: "[[Artificial Intelligence]]"
 Sem: WiSe 26/27
 ---
 ---
+## Index
+- [[#Introduction|Introduction]]
+	- [[#Introduction#What to learn?|What to learn?]]
+- [[#Generalization|Generalization]]
+	- [[#Generalization#Per-task learning|Per-task learning]]
+	- [[#Generalization#Per-domain learning|Per-domain learning]]
+	- [[#Generalization#Forms of generalization in symbolic planning|Forms of generalization in symbolic planning]]
+- [[#Learning heuristic functions|Learning heuristic functions]]
+	- [[#Learning heuristic functions#Training data generation: a closer look|Training data generation: a closer look]]
+- [[#Example approach|Example approach]]
+	- [[#Example approach#Heuristic value representation|Heuristic value representation]]
+	- [[#Example approach#NN hyperparameters|NN hyperparameters]]
+	- [[#Example approach#Training data selection|Training data selection]]
+	- [[#Example approach#Comparison to the teacher: GBFS with $h^{NN}$ vs. $h^{FF}$|Comparison to the teacher: GBFS with $h^{NN}$ vs. $h^{FF}$]]
+- [[#Learning action policies|Learning action policies]]
+	- [[#Learning action policies#Action policies|Action policies]]
+	- [[#Learning action policies#Stochastic action policies and ensuring applicability|Stochastic action policies and ensuring applicability]]
+	- [[#Learning action policies#Wrap-up|Wrap-up]]
+- [[#ASNets|ASNets]]
+	- [[#ASNets#Key observation|Key observation]]
+	- [[#ASNets#ASNet structure|ASNet structure]]
+	- [[#ASNets#Action modules|Action modules]]
+	- [[#ASNets#Fact modules|Fact modules]]
+	- [[#ASNets#ASNet hyperparameters|ASNet hyperparameters]]
+	- [[#ASNets#Results snapshot|Results snapshot]]
+- [[#Summary|Summary]]
+---
 ## Introduction
 What makes it **easy** is that we already have tools that compute (optimal) plans from the symbolic model. So the training data can be generated automatically, which is perfect for **supervised learning**: the planner acts as the **teacher**.
 
