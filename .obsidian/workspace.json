@@ -24,105 +24,7 @@
             }
           },
           {
-            "id": "0ce51ad5195eff84",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "class/Artificial Intelligence/ML basics.md",
-                "mode": "preview",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "ML basics"
-            }
-          },
-          {
-            "id": "b4577fbd3651b6f5",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "class/Artificial Intelligence/Symbolic planning/Learning.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Learning"
-            }
-          },
-          {
-            "id": "e56a0f4590704178",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "class/Artificial Intelligence/MDPs/Formalisms and search.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Formalisms and search"
-            }
-          },
-          {
-            "id": "85e33148a671bd1c",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "class/Artificial Intelligence/Symbolic planning/Learning.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Learning"
-            }
-          },
-          {
-            "id": "034e2b7c0fb5a9ba",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "class/Artificial Intelligence/Symbolic planning/Symbolic planning.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Symbolic planning"
-            }
-          },
-          {
-            "id": "89eb1093e31ce1a5",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Artificial Intelligence/cheatsheet.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "cheatsheet"
-            }
-          },
-          {
-            "id": "7019a501ab3b64fb",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "class/Artificial Intelligence/ML basics.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "ML basics"
-            }
-          },
-          {
-            "id": "9653d04976499b0c",
+            "id": "5dd35bc3309ddd11",
             "type": "leaf",
             "state": {
               "type": "markdown",
@@ -136,7 +38,7 @@
             }
           },
           {
-            "id": "aa0e46a09387a234",
+            "id": "a4909319a0d6ac6a",
             "type": "leaf",
             "state": {
               "type": "markdown",
@@ -150,59 +52,17 @@
             }
           },
           {
-            "id": "7acda3b722dc7bfe",
+            "id": "773267496b69af5a",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "class/Artificial Intelligence/Symbolic planning/Pattern Database heuristics.md",
-                "mode": "source",
+                "file": "class/Artificial Intelligence/Heuristic search.md",
+                "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Pattern Database heuristics"
-            }
-          },
-          {
-            "id": "6a79661d2716fd2d",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "class/Artificial Intelligence/Symbolic planning/Delete relaxation heuristics.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Delete relaxation heuristics"
-            }
-          },
-          {
-            "id": "cd5619834f0b70dd",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "class/Artificial Intelligence/Symbolic planning/Critical-Path heuristics.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Critical-Path heuristics"
-            }
-          },
-          {
-            "id": "0d6731998fffb3a2",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "class/Artificial Intelligence/Symbolic planning/Heuristic search basis.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Heuristic search basis"
+              "title": "Heuristic search"
             }
           },
           {
@@ -262,7 +122,7 @@
             }
           }
         ],
-        "currentTab": 2
+        "currentTab": 3
       }
     ],
     "direction": "vertical"
@@ -432,10 +292,21 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "b4577fbd3651b6f5",
+  "active": "773267496b69af5a",
   "lastOpenFiles": [
-    "class/Artificial Intelligence/ML basics.md",
+    "flet-notes/2026-11-10-ai.md",
+    "class/Artificial Intelligence/Basics, and Blind Search.md",
+    "class/Artificial Intelligence/Symbolic planning/Formalisms.md",
     "class/Artificial Intelligence/Artificial Intelligence.md",
+    "class/Artificial Intelligence/Sparse search.md",
+    "class/Artificial Intelligence/Heuristic search.md",
+    "class/Artificial Intelligence/Symbolic planning/Critical-Path heuristics.md",
+    "class/Artificial Intelligence/Symbolic planning/Delete relaxation heuristics.md",
+    "class/Artificial Intelligence/Symbolic planning/Pattern Database heuristics.md",
+    "class/Artificial Intelligence/ML basics.md",
+    "Artificial Intelligence/cheatsheet.md",
+    "class/Artificial Intelligence/Symbolic planning/Symbolic planning.md",
+    "class/Artificial Intelligence/Symbolic planning/Heuristic search basis.md",
     "class/Artificial Intelligence/Symbolic planning/Learning.md",
     "class/Artificial Intelligence/MDPs/Formalisms and search.md",
     "flet-notes/2026-12-10-ai.md",
@@ -452,23 +323,13 @@
     "files/Pasted image 20261209204901.png",
     "files/Pasted image 20261209204447.png",
     "class/Artificial Intelligence/Symbolic planning/Abstraction heuristics.md",
-    "class/Artificial Intelligence/Symbolic planning/Pattern Database heuristics.md",
-    "class/Artificial Intelligence/Heuristic search.md",
-    "class/Artificial Intelligence/Symbolic planning/Delete relaxation heuristics.md",
-    "class/Artificial Intelligence/Basics, and Blind Search.md",
-    "Artificial Intelligence/cheatsheet.md",
     "class/Artificial Intelligence/MDPs",
     "class/Security/Web security.md",
     "class/Security/Security.md",
     "class/Security/Malware.md",
-    "flet-notes/2026-11-10-ai.md",
     "flet-notes/2026-12-03-ai.md",
-    "class/Artificial Intelligence/Symbolic planning/Symbolic planning.md",
     "class/Security/Finding bugs.md",
     "class/Security/Trusted computing.md",
-    "class/Artificial Intelligence/Symbolic planning/Critical-Path heuristics.md",
-    "class/Artificial Intelligence/Symbolic planning/Formalisms.md",
-    "class/Artificial Intelligence/Symbolic planning/Heuristic search basis.md",
     "flet-notes/2026-12-01-ai.md",
     "Artificial Intelligence",
     "files/IMG_3852.heic",
