@@ -221,11 +221,13 @@ Furthermore by construction in this algorithm, once a **goal state is added** to
 >>
 >>- $h^*(\text{after broom}) = 10$, $h^*(\text{after car}) = 1$
 >>- `open` is ordered by ascending $h$, so GBFS picks the car state and returns a plan of cost 101 instead of 15.
+>>  
+>>![[Pasted image 20261210172358.png|300]]
 
 ---
 ## A*
 
->[!important]
+>[!important] Pseudocode
 >$$
 >\begin{array}{l}
 >\textbf{function } \text{A}^*(\textit{problem}) \textbf{ returns } \text{a plan, or unsolvable} \\
