@@ -162,7 +162,7 @@ During each iteration proceeds as it follows:
 >- $Horizon()$ → can be used if sensible (e.g. classical planning); may be used to limit rollout policy, to avoid loops, or if the state space if infinite, in general is used to avoid spending too much time doing the rollout
 >- $Reward(n,\dots,n_{T})$ → rewards for path $n,\dots,n_{T}$ (in general how good a path is depends not only on the terminal node, not useful if we just need a satisficing plan, e.g. games)
 >	- $Reward(n,\dots,n_{T})$ is *satisficing* planning → if $n_{T}$ goal then $1$, else $0$
->	- $Reward(n,\dots,n_{T})$ is *cost-optimal* planning → if $n_{T}$ goal then $-1 \cdot \sum_{a \in \text{path}(n, \ldots, n_T)} c(a)$; else high negative number (e.g. $-1\cdot problem.Horizon() \cdot \text{maximal action cost}$)
+>	- $Reward(n,\dots,n_{T})$ is *cost-optimal* planning → if $n_{T}$ goal then $-\sum_{a \in \text{path}(n, \ldots, n_T)} c(a)$; else high negative number (e.g. $-1\cdot problem.Horizon() \cdot \text{maximal action cost}$)
 >	- for games it translates into $n_{T}$ win $1$, $n_{T}$ draw $0$, $n_{T}$ loss $-1$
 >
 
@@ -226,7 +226,7 @@ $$
 >- affects exploration-exploitation trade-off
 >- should scale linearly in rewards (mediate lhs vs. rhs of UCB)
 >- simple for rewards in $[0,1]$ (e.g. satisficing planning, games)
->- a general method is $c:=max_{a}Q(n,a)$
+>- a general method is $c:=max_{a}Q(n,a)$ (we are not using the reward, $c$ is recomputed at every iteration)
 
 ### Action policies
 
