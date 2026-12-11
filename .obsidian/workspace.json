@@ -30,25 +30,11 @@
               "type": "markdown",
               "state": {
                 "file": "class/Artificial Intelligence/Symbolic planning/Abstraction heuristics.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Abstraction heuristics"
-            }
-          },
-          {
-            "id": "27b234a6abd6649c",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "class/Artificial Intelligence/Symbolic planning/Delete relaxation heuristics.md",
                 "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Delete relaxation heuristics"
+              "title": "Abstraction heuristics"
             }
           },
           {
@@ -108,7 +94,7 @@
             }
           }
         ],
-        "currentTab": 2
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -278,11 +264,11 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "27b234a6abd6649c",
+  "active": "068a4a6c0837e530",
   "lastOpenFiles": [
-    "class/Artificial Intelligence/Symbolic planning/Abstraction heuristics.md",
-    "class/Artificial Intelligence/Symbolic planning/Delete relaxation heuristics.md",
     "flet-notes/2026-11-10-ai.md",
+    "class/Artificial Intelligence/Symbolic planning/Delete relaxation heuristics.md",
+    "class/Artificial Intelligence/Symbolic planning/Abstraction heuristics.md",
     "class/Artificial Intelligence/Symbolic planning/Critical-Path heuristics.md",
     "class/Artificial Intelligence/Symbolic planning/Heuristic search basis.md",
     "class/Artificial Intelligence/Artificial Intelligence.md",
