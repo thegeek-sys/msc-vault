@@ -31,7 +31,7 @@ Sem: WiSe 26/27
 >[!info] **Proposition**
 >Let $\Pi=(P,A,c,I,G)$ be a STRIPS planning task. Then $r^{*}=h^{*}$
 
->[!tip] Capiamo
+>[!info] Capiamo
 >![[bangdesk.gif]]
 >Partendo dal goal $G$, $r^*$ procede **all'indietro**: il costo di un sottobiettivo $g$ a partire da $s$ è $0$ se $g$ è già vero in $s$ ($g \subseteq s$); altrimenti è il minimo, su tutte le azioni $a$ che possono rendere vero $g$, di $c(a)$ più il costo del sottobiettivo regredito $regr(g,a)$, cioè ciò che deve valere *prima* di applicare $a$. Lo stato $s$ resta fisso; cambia solo il sottobiettivo, finché non è soddisfatto da $s$.
 
