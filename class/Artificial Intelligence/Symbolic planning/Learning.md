@@ -421,8 +421,6 @@ Coverage over runtime (hours), compared with symbolic planners (A* with admissib
 | *loss*             | MSE in mini-batch                                                   | cross-entropy                                                                              |
 | *uso*              | dentro una ricerca (GBFS) al posto di $h^{FF}$                      | si segue la policy                                                                         |
 
----
-
 - In symbolic planning, **off-the-shelf planners** can be leveraged as **teachers** for supervised learning of heuristic functions and action policies
 - A key issue here is the **degree of generalization**, over 1. states, 2. states and goals, or 3. entire domains
 - One can use simple **feed-forward networks** to learn competitive heuristic functions generalizing over states
