@@ -677,7 +677,7 @@ This operation is a **convolution layer**. Its output is again an "image", so it
 >
 >Però:
 >- **non si decide a mano quali pattern** → si sceglie solo quanti filtri mettere (hyperparameter). Cosa riconosce ciascun filtro lo decide il training: i pesi partono casuali e la backpropagation li specializza nei pattern utili per classificare
->- **i layer successivi lavorano sui pattern, non sui pixel** → i filtri del secondo layer si applicano alle activation maps del primo, quindi riconoscono combinazioni di pattern ("bordo verticale + bordo orizzontale" = angolo). Così i pattern diventano sempre più complessi layer dopo layer (vedi slide 42)
+>- **i layer successivi lavorano sui pattern, non sui pixel** → i filtri del secondo layer si applicano alle activation maps del primo, quindi riconoscono combinazioni di pattern ("bordo verticale + bordo orizzontale" = angolo). Così i pattern diventano sempre più complessi layer dopo layer. La precedente immagine descrive semplicemente un singolo layer, per avere più layer dovrei dare in input le activation map ad una altra CNN (in questo caso dovrei usare dei filtri di dimensione $5\times5 \times 6$ dato che ho 6 canali - activation maps)
 >- **non sempre il pattern ha un nome** → quelli dei primi layer sono riconoscibili (bordi, colori), quelli dei layer profondi possono essere combinazioni senza un significato preciso per noi, ma utili alla rete per distinguere le classi
 
 ### CNN architecture
@@ -697,6 +697,16 @@ This operation is a **convolution layer**. Its output is again an "image", so it
 >- **Pool** → shrink the image. E.g. max pooling with $2 \times 2$ windows keeps only the maximum of each window, halving width and height. A feature that moves by one pixel gives the same maximum, hence the robustness
 >- **FC** → a normal fully connected network that classifies, using the extracted features as input
 >- **SoftMax** → turns the outputs of the FC (numbers assigned to each possible class available) into probabilities $p_c$ (one per class, summing to $1$), as needed for the classification loss
+>
+>>[!example]
+>>$$\begin{align*}
+&\text{Conv} \to \text{ReLU} \to \text{Conv} \to \text{ReLU} \to \text{Pool} \\\to\; &\text{Conv} \to \text{ReLU} \to \text{Conv} \to \text{ReLU} \to \text{Pool} \\\to\; &\text{FC} \to \text{FC} \to \text{SoftMax}\end{align*}$$
+>>
+>>Seguendo le frecce:
+>>- il primo Conv riceve l'immagine 32×32×3;
+>>- il secondo Conv riceve le 28×28×6 activation map del primo;
+>>- il Pool riduce le dimensioni spaziali, e il gruppo successivo di Conv lavora sulle mappe ridotte;
+>>- alla fine i layer fully connected (FC) e la SoftMax fanno la classificazione sulle feature estratte.
 
 So a CNN is made of two parts: the convolution and pooling layers **extract features** from the image, and the fully connected layers **classify** based on those features. All the weights (filters and FC weights) are trained together with backpropagation.
 
