@@ -222,6 +222,9 @@ There's a **legitimate need** to relax the SOP: `app.example.com` reads data fro
 - **any site** the victim visits can read the victim's data from the API: **SOP disabled**
 - similar: trusting `null`, or **sloppy origin regexes** (`example.com.evil.net`)
 
+>[!tldr]
+>CORS is an allow-list published by a server, stating which other origins may read its responses; the browser enforces it, and cross-origin requests are sent anyway, so CORS only decides whether the response can be read.
+
 > [!warning]
 > CORS controls **who may read the responses**; the requests are **still sent** (→ CSRF).
 
@@ -487,14 +490,13 @@ Take-home messages:
 - input filtering by blocklist is fragile (the `<scr<scriptipt...>` trick)
 
 ---
----
 ## Content Security Policy (CSP)
 ### Mitigating the effect of XSS
 XSS is bound to occur *with high probability* in almost any web application: it runs attacker-created script in a vulnerable site, obviously not intended by the developer.
 
 Proposed mitigation: **Content Security Policy** (_CSP_):
 - *explicitly allow* trusted resources (scripts and others)
-- *disallow dangerous constructs* like `eval`, inline scripts and event handlers
+- *disallow dangerous constructs* like `eval`, inline scripts and event handlers (also if contained in white-listed origins)
 - delivered over an *HTTP response header*
 
 Without CSP, an injected `<script src=evil.com>` is loaded and executed by the browser; with CSP, the response carries a policy and the browser **refuses to load** the disallowed script.
@@ -503,6 +505,13 @@ Without CSP, an injected `<script src=evil.com>` is loaded and executed by the b
 > CSP **does not stop XSS**, it **mitigates the effect**: the injection is still there, CSP only prevents the injected code from running (or from loading more code).
 > 
 > It's one layer of a *defense-in-depth* strategy (the *"Swiss cheese" model*: every layer has holes, but the holes rarely line up).
+
+>[!info] Without CSP vs. with CSP
+>Without CSP
+>![[Pasted image 20261219110432.png]]
+>
+>With CSP
+>![[Pasted image 20261219110451.png]]
 
 ### Controlling scripts
 The **`script-src`** directive controls scripting resources (values can be combined):
@@ -536,6 +545,8 @@ The **`script-src`** directive controls scripting resources (values can be combi
 > <script nonce="R4nd0m">/* codice dello sviluppatore: gira */</script>
 > <h1>Hello <script>alert(1)</script></h1>   <!-- iniettato: niente nonce, bloccato -->
 > ```
+> 
+>In pratica quando il server include del JavaScript legittimo nella pagina (e.g. uno script caricato da un'altra origine) mette nel tag il nonce, che corrisponde a quello contenuto nell'header CSP. Il browser del client esegue lo script solo se il nonce del tag corrisponde a quello dell'header. Dunque cliccando su un link malevolo che contiene del JS, lo script verrà sì aggiunto alla pagina, ma non essendo stato messo dal server non conterrà il nonce, e il browser non lo eseguirà. L'iniezione resta (CSP mitiga, non elimina l'XSS), ma il codice iniettato non gira.
 > 
 > L'attaccante scrive il payload **prima** che la pagina venga generata, quindi non può conoscere il nonce di quella risposta. Se il nonce fosse fisso, lo copierebbe e basta (quindi deve essere davvero random e mai riusato).
 > 
