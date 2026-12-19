@@ -14,97 +14,111 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "class/System Security/System Security.md",
+                "file": "class/Security/Security.md",
                 "mode": "source",
                 "source": false
               },
               "pinned": true,
               "icon": "lucide-file",
-              "title": "System Security"
+              "title": "Security"
             }
           },
           {
-            "id": "bd18c92dac16df51",
+            "id": "d036e337783256a9",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "System Security/Introduction.md",
-                "mode": "preview",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Introduction"
-            }
-          },
-          {
-            "id": "62f454f4e4f3f5cd",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "class/System Security/04-Reverse Engineering.md",
+                "file": "class/Security/Web security.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "04-Reverse Engineering"
+              "title": "Web security"
             }
           },
           {
-            "id": "68bef48176d7797f",
+            "id": "a6a3f265997114fe",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "class/System Security/cheatsheet.md",
+                "file": "class/Security/Malware.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "cheatsheet"
+              "title": "Malware"
             }
           },
           {
-            "id": "a2a54ae8c255a62b",
+            "id": "49c09f7b44186070",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "class/System Security/x86-64 assembly.md",
+                "file": "class/Security/Trusted computing.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "x86-64 assembly"
+              "title": "Trusted computing"
             }
           },
           {
-            "id": "18eada39d204ae36",
+            "id": "21ea35905495ed9b",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "System Security/Introduction.md",
+                "file": "class/Security/Finding bugs.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Introduction"
+              "title": "Finding bugs"
             }
           },
           {
-            "id": "87a999f33e4c95d8",
+            "id": "a6475898f60e1561",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "flet-notes/2026-10-30-syssec.md",
+                "file": "class/Security/Mitigations and memory safety.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "2026-10-30-syssec"
+              "title": "Mitigations and memory safety"
+            }
+          },
+          {
+            "id": "2b5aeccf5b9d91c1",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "class/Security/Code reuse and defenses.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Code reuse and defenses"
+            }
+          },
+          {
+            "id": "9dad7f403eb4b59d",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "class/Security/Memory Corruption.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Memory Corruption"
             }
           }
         ],
@@ -142,7 +156,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "",
+                "query": "pepper",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -163,7 +177,8 @@
               "title": "Bookmarks"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "horizontal",
@@ -184,7 +199,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "class/Artificial Intelligence/Heuristic search.md",
+                "file": "class/Security/Security.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -277,9 +292,10 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "bd18c92dac16df51",
+  "active": "d036e337783256a9",
   "lastOpenFiles": [
     "class/System Security/System Security.md",
+    "System Security/Introduction.md",
     "class/System Security/cheatsheet.md",
     "class/Artificial Intelligence/Symbolic planning/Learning.md",
     "class/Artificial Intelligence/ML basics.md",
@@ -315,7 +331,6 @@
     "class/Security/Security.md",
     "class/Security/Malware.md",
     "flet-notes/2026-12-03-ai.md",
-    "class/Security/Finding bugs.md",
     "Artificial Intelligence",
     "files/IMG_3852.heic",
     "files/IMG_3815.jpeg.sb-e8b0a361-JNsQ6i",
