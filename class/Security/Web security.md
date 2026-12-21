@@ -552,7 +552,7 @@ The **`script-src`** directive controls scripting resources (values can be combi
 > 
 > Con `'unsafe-inline'` invece tutto questo crolla: lo script iniettato **è** inline, quindi viene eseguito. Ed è per questo che `'unsafe-inline'` vanifica quasi tutta la protezione della CSP contro l'XSS.
 > 
-> Il problema che risolve `'strict-dynamic'`: le librerie vere (analytics, widget, ads) caricano a loro volta altri script, da host che cambiano nel tempo. Invece di mantenere una lista di host, si dice "**mi fido di chi è già fidato**": se uno script nonced crea un altro script, anche quello è fidato. Lo script iniettato dall'attaccante non ha il nonce, quindi non può avviare questa catena.
+>Il problema che risolve `'strict-dynamic'` rispetto al solo `nonce`: spesso le librerie vere (analytics, widget, ads) caricano a loro volta altri script, da host che cambiano nel tempo. Il `nonce` da solo risulta troppo stringente (gli script creati a runtime non hanno il nonce e vengono bloccati), mentre la `allow-list` di host è difficile da mantenere aggiornata e resta aggirabile da un'XSS che carica script sfruttabili da un host in lista (es. JSONP). Con `'strict-dynamic'` la fiducia passa **da script a script**, non da host a host: se uno script nonced crea un altro script (con `createElement` + `appendChild`), anche quello è fidato, da qualunque host venga. Lo script iniettato dall'attaccante non ha il nonce e non è stato creato da uno script nonced, quindi non può avviare questa catena. In conclusione è una versione "meno stretta" del `nonce`: permette alle librerie fidate di caricare altri script, ma contro gli script iniettati protegge allo stesso modo.
 
 > [!question] CSP quiz (1)
 > Given `script-src 'self' https://cdn.example.org 'unsafe-inline'` (page at `example.org`), will this run?
@@ -607,6 +607,8 @@ Roll it out with `Content-Security-Policy-Report-Only` first (*report, don't blo
 > Gli altri due pezzi della strict CSP:
 > - `object-src 'none'` → niente plugin (`<object>`, `<embed>`), che possono eseguire codice aggirando `script-src`
 > - `base-uri 'none'` → impedisce di iniettare `<base href="https://evil.com/">`, che farebbe risolvere tutti gli script **relativi** della pagina (anche quelli nonced!) verso il server dell'attaccante
+> 
+> Se fosse stato invece allow-list sarebbe stato possibile fare la XSS malevola tramite `apis.google.com`. In questo caso invece mi fido che uno script trustato (e tutta la chain) non facciano richieste malevole tramite `apis.google.com` (anche perchè sarebbero accettate)
 
 ### Trusted Types
 CSP controls **which scripts load**, but **not what a trusted script does with attacker data**: client-side XSS (`el.innerHTML = location.hash`, cf. [[#Reflected client-side XSS|L16]]) runs inside allowed code.
@@ -633,6 +635,7 @@ It turns "remember to sanitize at every sink" into a **browser-enforced rule**: 
 > È lo stesso principio dei tipi nei linguaggi: invece di sperare che ogni sviluppatore si ricordi di sanificare, il sink **accetta solo un tipo** (`TrustedHTML`) che si può ottenere **solo** passando per la policy. Per fare un audit basta guardare le policy, non tutti gli `innerHTML` del codice.
 
 ### Third-party scripts and Subresource Integrity
+
 > [!example] The Polyfill.io attack (2024)
 > - many sites included `<script src="https://cdn.polyfill.io/...">` (a popular compatibility library)
 > - Feb 2024: the **domain was sold**; by June it **served malicious JavaScript** (redirects to scam sites)
@@ -663,6 +666,31 @@ Third-party code is a *supply chain* problem (OWASP A03:2025, L25).
 > 
 > Limite: funziona solo per file **versionati e statici**. Polyfill.io generava risposte diverse a seconda del browser, quindi l'hash non era fissabile, ed è proprio il caso in cui conviene ospitare il file da sé.
 
+>[!tip] SRI vs. CSP
+>Proteggono da due cose diverse: la CSP decide **quali script possono girare** nella pagina, SRI controlla che **il contenuto** di uno script sia esattamente quello che ti aspetti.
+>
+>**CSP:**
+>- Cosa controlla: chi ha incluso lo script (nonce) o da dove viene (whitelist di host). Non guarda cosa c'è dentro il file.
+>- Contro cosa protegge: gli script che l'attaccante **inietta** nella pagina con un'XSS.
+>- Come si imposta: è una policy unica per tutta la pagina, mandata nell'header HTTP.
+>
+>**SRI:**
+>- Cosa controlla: l'hash del file scaricato, confrontato con quello scritto nell'attributo `integrity`.
+>- Contro cosa protegge: un file di terze parti **modificato**, per esempio da un CDN compromesso (Polyfill.io).
+>- Come si imposta: è un controllo su un singolo script, nel suo tag.
+>
+>Un esempio con entrambi:
+>```html
+><!-- header: Content-Security-Policy: script-src 'nonce-R4nd0m' -->
+><script nonce="R4nd0m"
+>        src="https://cdn.lib.com/lib.js"
+>        integrity="sha384-abc..."
+>        crossorigin></script>
+>```
+>
+>- La **CSP** fa girare questo script perché ha il nonce giusto, e blocca qualsiasi `<script>` iniettato dall'attaccante.
+>- **SRI** fa girare `lib.js` solo se il file scaricato ha esattamente l'hash `sha384-abc...`. Se `cdn.lib.com` comincia a servire una versione modificata, il browser la rifiuta.
+
 ### Other directives
 CSP controls much more than scripts: `style-src`, `img-src`, `font-src`, `object-src`, `frame-src`, `worker-src`, ...
 
@@ -690,7 +718,7 @@ Defense: the victim site **forbids being framed** by others:
 > ┌──────────────────────────────┐        ┌──────────────────────────────┐
 > │  🎁 Hai vinto un iPhone!     │        │  Conferma bonifico a "evil"  │
 > │                              │        │                              │
-> │     [ RITIRA IL PREMIO ]  ◄──┼── click ──►  [ CONFERMA ]            │
+> │     [ RITIRA IL PREMIO ]   ◄─┼─── click ──►  [ CONFERMA ]            │
 > └──────────────────────────────┘        └──────────────────────────────┘
 > ```
 > 
@@ -703,6 +731,8 @@ Defense: the victim site **forbids being framed** by others:
 ---
 ## Cross-Site Request Forgery (CSRF)
 ### The attack
+![[Pasted image 20261220202420.png|532]]
+
 Web clients usually **authenticate with web forms** (cf. [[#Form-based authentication|form-based authentication]]):
 1. the client visits the login page
 2. the server serves an HTML login form
@@ -710,7 +740,9 @@ Web clients usually **authenticate with web forms** (cf. [[#Form-based authentic
 4. the server validates, then *creates, stores and returns a cookie*
 5. later requests include the cookie; the server *looks it up*
 
-**CSRF** (_Cross-Site Request Forgery_), the big picture: the user logs into `bank.com` and *stays logged in* (session cookie in the browser), then visits a **malicious site**, which *triggers a request* to `bank.com`. The browser **automatically attaches the cookie**, so the request is authenticated and the **forged action** (e.g. a transfer) succeeds.
+**CSRF** (_Cross-Site Request Forgery_), the big picture: the user logs into `bank.com` and *stays logged in* (session cookie in the browser), then visits a **malicious site**, which *triggers a request* to `bank.com`. The browser **automatically attaches the cookie**, so the request is authenticated and the **forged action** (e.g. a transfer) succeeds.A
+
+![[Pasted image 20261220202441.png|561]]
 
 ```html
 <form name="transfer" action="http://bank.com/transfer.php">
