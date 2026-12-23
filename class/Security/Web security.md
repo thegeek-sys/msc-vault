@@ -835,6 +835,8 @@ How **not** to generate them:
 > Nota: se il sito ha un'**XSS**, il token non serve più: lo script iniettato gira nell'origin del sito, legge il token dalla pagina e manda la richiesta. L'XSS batte (quasi) tutte le difese CSRF.
 
 #### Checking where a request came from
+How can we acknowledge from which website a request came from? To know it, the server have three different headers that the browser attach to the request by itself.
+
 - `Referer` → the URL of the previous page; often *suppressed* (`Referrer-Policy`, proxies, privacy settings), and apps can't afford to block those users, so it's **unreliable** as the only check
 - `Origin` → only the origin, sent on *cross-origin* and *state-changing* requests; *harder to suppress*
 - **Fetch Metadata** (all major browsers) → the browser *labels every request* with `Sec-Fetch-Site: same-origin | same-site | cross-site | none`; it's **set by the browser**, so page scripts **cannot forge it**, and the server policy is to *reject cross-site requests* to state-changing endpoints
@@ -873,15 +875,41 @@ Fixes: *signed double-submit* (token = HMAC bound to the session) and the `__Hos
 > [!info] Capiamo
 > ![[bangdesk.gif]]
 > 
-> L'idea: `evil.com` può far mandare al browser il **cookie** (lo allega il browser in automatico), ma non può **leggerlo** per copiarlo nel **campo del form**. Quindi non riesce a far combaciare i due valori.
-> 
-> Il buco: l'attaccante non deve leggere il cookie se può **scriverlo**. Da `evil.example.com` fa:
-> 
-> ```http
-> Set-Cookie: csrf=AAAA; Domain=example.com
-> ```
-> 
-> e poi forgia un form con `csrf=AAAA`. Cookie e campo coincidono, il server accetta.
+**Il problema che risolve.** Con i normali token anti-CSRF il server deve salvare da qualche parte quale token ha dato a quale sessione, per poi controllarlo. Il double-submit evita questa tabella.
+>
+>**Come funziona, passo per passo:**
+>
+>1. Al login il server manda al browser **due cookie**: quello di sessione e un cookie anti-CSRF che contiene un valore casuale:
+>    
+>    ```http
+>    Set-Cookie: session=abc123
+>    Set-Cookie: csrf=X7f9Q2
+>    ```
+>    
+>2. Quando la pagina ha un form, uno script del sito **legge** il cookie `csrf` e copia il suo valore in un campo nascosto del form:
+>    
+>    ```html
+>    <input type="hidden" name="csrf" value="X7f9Q2">
+>    ```
+>    
+>1. All'invio del form il browser manda il valore **due volte** (da qui il nome _double-submit_): una nel cookie, allegato in automatico, e una nel campo del form.
+>    
+>    ```http
+>    POST /transfer
+>    Cookie: session=abc123; csrf=X7f9Q2
+>    
+>    recipient=lea&amount=50&csrf=X7f9Q2
+>    ```
+>    
+>2. Il server controlla solo che **i due valori coincidano**. Non deve sapere quale fosse il valore giusto: gli basta che siano uguali.
+>
+>**Perché blocca il CSRF.** L'attaccante su `evil.com` può far mandare la richiesta a `bank.com`, e il browser allegherà il cookie `csrf=X7f9Q2`. Ma per mettere lo **stesso valore** nel campo del form dovrebbe conoscerlo, cioè leggere un cookie di `bank.com`, e la **SOP glielo impedisce**. Quindi il suo form conterrà un valore inventato, i due valori non coincidono e il server rifiuta.
+>
+>**Lo svantaggio: il cookie tossing.** L'attaccante non riesce a **leggere** il cookie, ma in certi casi può **scriverlo**. Come avevamo visto con i cookie, un sottodominio può impostare cookie per il dominio padre. Se l'attaccante controlla `evil.bank.com` (o un sottodominio vulnerabile):
+>
+>3. da lì imposta un cookie scelto da lui: `Set-Cookie: csrf=AAAA; Domain=bank.com`;
+>4. poi forgia il form con il campo `csrf=AAAA`;
+>5. al server arrivano cookie `AAAA` e campo `AAAA`: coincidono, e la richiesta viene accettata.
 > 
 > Le due fix chiudono il buco da due lati:
 > - con `__Host-csrf` il browser rifiuta cookie con `Domain`, quindi il sottodominio non può impostarlo
@@ -909,6 +937,7 @@ eval('echo ' . $v . ' * ' . $v . ';');   // calc.php
 Root cause: attacker-controlled **data** is **interpreted as code**. **SQL injection** is the special case where the "command" is a *SQL query*.
 
 ### The classic SQLi
+
 > [!info] SQL: a quick reminder
 > SQL is the most widely used database query language (mostly vendor-independent):
 > - *read* → `SELECT * FROM person WHERE username='Lea';`
@@ -918,7 +947,6 @@ Root cause: attacker-controlled **data** is **interpreted as code**. **SQL injec
 > The query is a **string the application assembles**, often from user input.
 
 The classic **vulnerable pattern**:
-
 ```php
 $user = $_GET['user'];
 $sql  = "SELECT passwd FROM users WHERE username='$user'";
