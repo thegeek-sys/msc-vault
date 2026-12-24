@@ -918,6 +918,8 @@ Fixes: *signed double-submit* (token = HMAC bound to the session) and the `__Hos
 ---
 ## SQL injection
 ### Server side of web applications
+![[Pasted image 20261224153836.png]]
+
 The server side is a **program run by the web server on each HTTP request** (in interpreters, application servers or frameworks) that implements the application's *logic tier*.
 
 It produces *dynamic HTML* or *structured data* (JSON), and it is **stateful**: it uses *permanent storage* (files, databases).
@@ -1136,6 +1138,9 @@ Defenses:
 - require **IMDSv2** (session token)
 
 Now part of OWASP A01:2025 (Broken Access Control).
+
+>[!tldr]
+>Si fa fare una richiesta ad un URL interno (privato) e il server, inconsciamente, mostra l’anteprima all’attaccante.
 
 > [!info] Capiamo
 > ![[bangdesk.gif]]
