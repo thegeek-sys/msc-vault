@@ -4,7 +4,8 @@
     "images_center",
     "math-emphasis",
     "center-images",
-    "hide-block-ids"
+    "hide-block-ids",
+    "callout-fix"
   ],
   "showRibbon": true
 }

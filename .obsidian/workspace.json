@@ -16,7 +16,10 @@
               "state": {
                 "file": "class/Artificial Intelligence/Artificial Intelligence.md",
                 "mode": "source",
-                "source": false
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
               "pinned": true,
               "icon": "lucide-file",
@@ -24,14 +27,17 @@
             }
           },
           {
-            "id": "090f2e89c8050025",
+            "id": "97f0269dea47d580",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
                 "file": "class/Artificial Intelligence/MDPs/Formalisms and search.md",
                 "mode": "source",
-                "source": false
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
               "icon": "lucide-file",
               "title": "Formalisms and search"
@@ -45,7 +51,10 @@
               "state": {
                 "file": "class/Artificial Intelligence/Symbolic planning/Learning.md",
                 "mode": "preview",
-                "source": false
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
               "icon": "lucide-file",
               "title": "Learning"
@@ -211,7 +220,10 @@
               "state": {
                 "file": "flet-notes/2026-12-10-ai.md",
                 "mode": "source",
-                "source": false
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
               "icon": "lucide-file",
               "title": "2026-12-10-ai"
@@ -278,7 +290,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 300,
+    "collapsed": true
   },
   "right": {
     "id": "7604b1047f3aeeab",
@@ -387,11 +400,12 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "090f2e89c8050025",
+  "active": "97f0269dea47d580",
   "lastOpenFiles": [
+    "flet-notes/2026-12-10-ai.md",
+    "class/Artificial Intelligence/MDPs/Formalisms and search.md",
     "class/Artificial Intelligence/Artificial Intelligence.md",
     "class/Artificial Intelligence/Symbolic planning/Learning.md",
-    "flet-notes/2026-12-10-ai.md",
     "class/Artificial Intelligence/Symbolic planning/Delete relaxation heuristics.md",
     "class/Security/Web security.md",
     "files/Pasted image 20261224153836.png",
@@ -404,7 +418,6 @@
     "class/System Security/cheatsheet.md",
     "class/Artificial Intelligence/ML basics.md",
     "class/Artificial Intelligence/Basics, and Blind Search.md",
-    "class/Artificial Intelligence/MDPs/Formalisms and search.md",
     "class/Artificial Intelligence/Symbolic planning/Pattern Database heuristics.md",
     "class/Artificial Intelligence/Heuristic search.md",
     "files/Pasted image 20261028192427.png",

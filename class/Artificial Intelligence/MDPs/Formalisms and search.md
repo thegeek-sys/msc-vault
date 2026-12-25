@@ -345,3 +345,128 @@ It applies the Bellman state update to **all states in parallel**
 - VI is very generally applicable, also beyond dMDPs as defined here
 
 → Nevertheless, there **are** algorithms that can find optimal policies **without** looking at all states in an MDP (heuristic search, see the LAO* section).
+
+---
+## Stochastic shortest path problems (SSPs)
+
+>[!info] **Definition** (SSP)
+>A **stochastic shortest path problem (SSP)** is a tuple $\Theta = (S, A, c, T, I, S^G)$ where:
+>- $S$ is a finite set of states, $A$ is a finite set of actions. We require that $A(s) \neq \emptyset$ for all $s$
+>- $c : A \to \mathbb{R}^{+}$ is the **cost function** (strictly positive costs)
+>- $T : S \times A \rightharpoonup \mathcal{D}(S)$ is the **transition function**, a partial function mapping $(s, a)$ where $a \in A(s)$ to a probability distribution over the possible outcome states. We require that $T(s^G, a, s^G) = 1$ for all $s^G \in S^G$ and $a \in A(s^G)$ (goal states are **absorbing**)
+>- $I$ is the initial state, $S^G \subseteq S$ are the **goal states**
+>
+>We require that $\Theta$ is **dead-end free**, i.e. $S^G$ is reachable with non-zero probability from every $s \in S$.
+
+SSPs are like state spaces in classical planning, but with probabilistic transitions. Strictly positive costs and dead-end freeness are needed for the expected cost to make sense (see next section).
+
+Policy, stochastic policy, closed policy: exactly as for [[#Action policies in dMDPs|dMDPs]].
+
+>[!tldr] dMDP vs. SSP
+>| | dMDP | SSP |
+>|---|---|---|
+>| what we get | rewards $R(s)$ on states | costs $c(a)$ on actions |
+>| objective | **maximize** the expected discounted reward | **minimize** the expected cost-to-goal |
+>| end of execution | none (absorbing states like $\dashv$ are a modelling trick) | goal states $S^G$, absorbing |
+>| why the sum is finite | discount $\gamma < 1$ | positive costs + dead-end freeness + reaching the goal |
+>| discount | $\gamma \in (0, 1)$ | none |
+
+### The policy-value function
+
+>[!info] **Definition** (Value of a state under a policy)
+>Given an SSP $(S, A, c, T, I, S^G)$, $s \in S$, and a policy $\pi$ closed in $s$, the **value of $s$ under $\pi$** is
+>$$V^{\pi}(s) = \mathbb{E}\left[\sum_{i \geq 0} c_{t+i}\right]$$
+>where $c_{t+i} = c(\pi(s_{t+i}))$ given a state sequence $s_t, s_{t+1}, \dots$ induced by $\pi$ and $T$ starting from $s = s_t$, the expectation is over these sequences, and if $s_{t+i} \in S^G$ then $c_{t+i} := 0$.
+>
+>The **optimal value** of $s$ is $V^*(s) = \min_{\pi \text{ closed in } s} V^{\pi}(s)$.
+
+- as goal states are absorbing, once we reach the goal the costs are set to $0$ (the sum "stops")
+- thanks to **dead-end freeness**, there exists a (closed) $\pi$ such that $V^{\pi}(s) \in \mathbb{R}$, so $V^*(s) \in \mathbb{R}$
+- thanks to **strictly positive costs**, such a policy must reach $S^G$: it cannot avoid costs by forever traversing a $0$-cost circle in $\Theta|_\pi(s)$
+
+>[!info] Bellman equation for SSPs
+>For $s \notin S^G$ (special case: $V^*(s^G) = 0$ for $s^G \in S^G$):
+>$$V^*(s) = \min_{a \in A(s)} c(a) + \sum_{s'} T(s, a, s')\, V^*(s')$$
+>Optimal policy $\pi^*$, i.e. $V^{\pi^*} = V^*$:
+>$$\pi^*(s) = \arg\min_{a \in A(s)} c(a) + \sum_{s'} T(s, a, s')\, V^*(s')$$
+
+Compared to dMDPs: $\max$ becomes $\min$, the reward $R(s)$ becomes the action cost $c(a)$ (inside the $\min$, since it depends on the action), and there is no $\gamma$.
+
+>[!note] Capiamo
+>![[bangdesk.gif]]
+>Perché servono le due condizioni?
+>- **dead-end free** → da ogni stato il goal è raggiungibile con probabilità $> 0$. Senza questa condizione, da un dead-end non si arriva mai al goal e si pagano costi all'infinito, quindi $V^*$ sarebbe $\infty$
+>- **costi strettamente positivi** → ogni azione costa qualcosa. Se ci fossero azioni a costo $0$, una policy potrebbe girare in un ciclo gratuito per sempre senza mai arrivare al goal, e avrebbe comunque costo finito (anche $0$). Con costi positivi l'unico modo di avere costo finito è **arrivare al goal**
+>
+>Nei dMDP la convergenza era garantita dallo sconto $\gamma$. Negli SSP non c'è sconto: la somma è finita perché prima o poi si arriva al goal, dove i costi diventano $0$.
+
+### Discussion
+**What to do if the problem at hand has dead-ends?**
+- introduce an $a^{giveup}$ action which is always applicable, and enters a goal state
+- for sufficiently large $c(a^{giveup})$, the policy will always prefer not to use $a^{giveup}$ if the goal can be reached without it
+
+So the problem becomes dead-end free: from a dead-end the goal is still "reachable", at a very high price.
+
+**How do dMDPs and SSPs relate to each other?** SSPs are more general:
+- **rewards and costs are dual** → if one defines both as a function of the same arguments, e.g. state/action pairs in the policy execution, then they can be converted into each other (negative costs can be removed by adding a constant to all costs)
+- **the discount factor $\gamma$ can be encoded in an SSP** → as a constant probability $1 - \gamma$, associated with every action application, of entering an absorbing "dead" state where no more rewards are obtained
+
+>[!info] Why the discount is a probability of "dying"
+>If at each step the execution stops with probability $1 - \gamma$, then the probability of still being alive after $i$ steps is $\gamma^i$. So the expected reward collected at step $i$ is $\gamma^i r_{t+i}$: exactly the discounted sum of a dMDP.
+
+SSPs are frequently considered in AI planning. Discounted MDPs are the most common framework in the wider literature.
+
+### Racetrack as an SSP
+![[PLACEHOLDER slide 29 - racetrack map]]
+
+- $S$ → map position $(x, y)$ × discrete velocity $(dx, dy)$, plus $\top$ goal, $\bot$ crash
+- $A$ → $\{N, S, E, W, -, a^{giveup}\}$, all applicable in every state
+- $c$ → unit cost $1$ for every action, except $c(a^{giveup}) = 10^6$
+- $T$ → new velocity $(dx', dy')$ with probability $0.8$, previous $(dx, dy)$ with probability $0.2$; new $(x, y)$, or $\top$ or $\bot$, accordingly; $a^{giveup}$ leads to $S^G$
+- $I$ → any position on the start line
+- $S^G$ → $\{\top\}$
+
+Differences from the dMDP version: no rewards and no $\dashv$. The crash $\bot$ is a dead-end (it does not lead to the goal), and the only way out of it is $a^{giveup}$, which costs $10^6$. So crashing is heavily punished. Unit costs mean that $V^*(s)$ is the expected number of steps to the finish line.
+
+### An SSP grid example
+![[PLACEHOLDER slide 30 - SSP grid (S, A, I / a policy π)]]
+
+- the same $2 \times 3$ grid, but now the top-left cell is the **goal**
+- in addition, $a^{giveup}$ leads to the goal cell from any state. Unit costs, except $c(a^{giveup}) = 10^6$
+- moving into a wall leads to the crash state $\bot$
+- we set $p^{right} = 0.5$
+
+### Value iteration in a smaller grid example
+Same algorithm as for dMDPs, with the SSP Bellman equation:
+$$V(s) \leftarrow \min_{a \in A(s)} c(a) + \sum_{s'} T(s, a, s')\, V(s') \qquad V(s^G) = 0$$
+
+>[!example] $2 \times 2$ grid (TL goal), unit costs, $p^{right} = 0.5$
+>![[PLACEHOLDER slide 31 - VI iterations in the 2x2 grid]]
+>
+>| Iteration | TL (goal) | TR | BL | BR |
+>|---|---|---|---|---|
+>| 0 | $0$ | $0$ | $0$ | $0$ |
+>| 1 | $0$ | $1$ | $1$ | $1$ |
+>| 2 | $0$ | $1.5$ | $1.5$ | $2$ |
+>| 3 | $0$ | $2$ | $2$ | $2.5$ |
+>| 4 | $0$ | $2.25$ | $2.25$ | $3$ |
+>| $\infty$ | $0$ | $3$ | $3$ | $4$ |
+>
+>Optimal $\pi$: TR ↓, BL ↑, BR ←.
+
+>[!note]- Capiamo: i calcoli
+>![[bangdesk.gif]]
+>Metà delle volte la mossa riesce, metà ruota di $90°$ in senso orario. Ogni mossa costa $1$. Sbattere contro un muro porta in $\bot$, da cui si esce solo con $a^{giveup}$ ($10^6$): per questo le mosse che possono finire contro un muro non vengono mai scelte. La policy ottima usa solo mosse che restano nella griglia anche ruotando:
+>- TR ↓: riesce → BR, ruota (←) → TL (goal)
+>- BL ↑: riesce → TL (goal), ruota (→) → BR
+>- BR ←: riesce → BL, ruota (↑) → TR
+>
+>**Iterazione 2** (valori dell'iterazione 1: TR $=$ BL $=$ BR $= 1$):
+>- TR: $1 + \frac{1}{2} \cdot V(BR) + \frac{1}{2} \cdot V(TL) = 1 + \frac{1}{2} \cdot 1 + 0 = 1.5$
+>- BR: $1 + \frac{1}{2} \cdot V(BL) + \frac{1}{2} \cdot V(TR) = 1 + \frac{1}{2} + \frac{1}{2} = 2$
+>
+>**Valori limite**: con la policy fissata si risolve il sistema
+>$$V(TR) = V(BL) = 1 + \tfrac{1}{2} V(BR) \qquad V(BR) = 1 + \tfrac{1}{2} V(BL) + \tfrac{1}{2} V(TR)$$
+>Sostituendo: $V(BR) = 2 + \frac{1}{2} V(BR)$, cioè $V(BR) = 4$ e $V(TR) = V(BL) = 3$. Sono i **passi attesi** per arrivare al goal (costi unitari).
+>
+>Differenza rispetto ai dMDP: si parte da $0$ e i valori **crescono** verso $V^*$. La stima iniziale è ottimista ("arrivare costa $0$"), e ogni iterazione aggiunge il costo di un passo in più.
