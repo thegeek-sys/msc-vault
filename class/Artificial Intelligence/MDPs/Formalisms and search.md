@@ -249,6 +249,15 @@ i.e. in each state choose the action that achieves the max
 $$\mathcal{B}V(s) = R(s) + \max_{a \in A(s)} \gamma \sum_{s'} T(s, a, s')\, V(s') \quad \text{for all } s$$
 It applies the Bellman state update to **all states in parallel**
 
+>[!info] Terminology
+>- **Bellman equation** → the property that $V^*$ satisfies (the equation of the theorem). $V^*$ appears on both sides, so it describes $V^*$ but cannot be used directly to compute it
+>$$V^*(s) = R(s) + \max_{a} \gamma \sum_{s'} T(s, a, s')\, V^*(s')$$
+>- **Bellman backup** (in the slides: *Bellman state update*) → the same formula used as an **assignment**, to update the value of **one** state from a current estimate $V$
+>$$V(s) \leftarrow R(s) + \max_{a} \gamma \sum_{s'} T(s, a, s')\, V(s')$$
+>- **Bellman operator** $\mathcal{B}$ → the Bellman backup applied to **all** states in parallel: $V' \leftarrow \mathcal{B}V$. This is what value iteration iterates
+>
+>Heuristic search (LAO*) uses Bellman backups only on **selected** states (asynchronous VI), instead of the full operator on all states.
+
 >[!info] Capiamo
 >![[bangdesk.gif]]
 >La Bellman equation non si può risolvere direttamente: $V^*$ compare **da entrambi i lati** (per calcolare $V^*(s)$ servono i $V^*(s')$, che dipendono da altri $V^*$).
@@ -344,7 +353,7 @@ It applies the Bellman state update to **all states in parallel**
 - scalability is bad: often only "small" (millions of states) MDPs are feasible, even for algorithms much more clever than VI
 - VI is very generally applicable, also beyond dMDPs as defined here
 
-→ Nevertheless, there **are** algorithms that can find optimal policies **without** looking at all states in an MDP (heuristic search, see the LAO* section).
+→ Nevertheless, there **are** algorithms that can find optimal policies **without** looking at all states in an MDP (heuristic search, see the LAO\* section).
 
 ---
 ## Stochastic shortest path problems (SSPs)
@@ -416,32 +425,32 @@ So the problem becomes dead-end free: from a dead-end the goal is still "reachab
 
 SSPs are frequently considered in AI planning. Discounted MDPs are the most common framework in the wider literature.
 
-### Racetrack as an SSP
-![[PLACEHOLDER slide 29 - racetrack map]]
+>[!example] Racetrack as an SSP
+>![[Pasted image 20261208214338.png|522]]
+>
+>- $S$ → map position $(x, y)$ × discrete velocity $(dx, dy)$, plus $\top$ goal, $\bot$ crash
+>- $A$ → $\{N, S, E, W, -, a^{giveup}\}$, all applicable in every state
+>- $c$ → unit cost $1$ for every action, except $c(a^{giveup}) = 10^6$
+>- $T$ → new velocity $(dx', dy')$ with probability $0.8$, previous $(dx, dy)$ with probability $0.2$; new $(x, y)$, or $\top$ or $\bot$, accordingly; $a^{giveup}$ leads to $S^G$
+>- $I$ → any position on the start line
+>- $S^G$ → $\{\top\}$
+>
+>Differences from the dMDP version: no rewards and no $\dashv$. The crash $\bot$ is a dead-end (it does not lead to the goal), and the only way out of it is $a^{giveup}$, which costs $10^6$. So crashing is heavily punished. Unit costs mean that $V^*(s)$ is the expected number of steps to the finish line.
 
-- $S$ → map position $(x, y)$ × discrete velocity $(dx, dy)$, plus $\top$ goal, $\bot$ crash
-- $A$ → $\{N, S, E, W, -, a^{giveup}\}$, all applicable in every state
-- $c$ → unit cost $1$ for every action, except $c(a^{giveup}) = 10^6$
-- $T$ → new velocity $(dx', dy')$ with probability $0.8$, previous $(dx, dy)$ with probability $0.2$; new $(x, y)$, or $\top$ or $\bot$, accordingly; $a^{giveup}$ leads to $S^G$
-- $I$ → any position on the start line
-- $S^G$ → $\{\top\}$
-
-Differences from the dMDP version: no rewards and no $\dashv$. The crash $\bot$ is a dead-end (it does not lead to the goal), and the only way out of it is $a^{giveup}$, which costs $10^6$. So crashing is heavily punished. Unit costs mean that $V^*(s)$ is the expected number of steps to the finish line.
-
-### An SSP grid example
-![[PLACEHOLDER slide 30 - SSP grid (S, A, I / a policy π)]]
-
-- the same $2 \times 3$ grid, but now the top-left cell is the **goal**
-- in addition, $a^{giveup}$ leads to the goal cell from any state. Unit costs, except $c(a^{giveup}) = 10^6$
-- moving into a wall leads to the crash state $\bot$
-- we set $p^{right} = 0.5$
+>[!example] An SSP grid example
+>![[Pasted image 20261226171929.png|458]]
+>
+>- the same $2 \times 3$ grid, but now the top-left cell is the **goal**
+>- in addition, $a^{giveup}$ leads to the goal cell from any state. Unit costs, except $c(a^{giveup}) = 10^6$
+>- moving into a wall leads to the crash state $\bot$
+>- we set $p^{right} = 0.5$
 
 ### Value iteration in a smaller grid example
 Same algorithm as for dMDPs, with the SSP Bellman equation:
 $$V(s) \leftarrow \min_{a \in A(s)} c(a) + \sum_{s'} T(s, a, s')\, V(s') \qquad V(s^G) = 0$$
 
 >[!example] $2 \times 2$ grid (TL goal), unit costs, $p^{right} = 0.5$
->![[PLACEHOLDER slide 31 - VI iterations in the 2x2 grid]]
+>![[Pasted image 20261226172116.png]]
 >
 >| Iteration | TL (goal) | TR | BL | BR |
 >|---|---|---|---|---|
@@ -453,20 +462,210 @@ $$V(s) \leftarrow \min_{a \in A(s)} c(a) + \sum_{s'} T(s, a, s')\, V(s') \qquad 
 >| $\infty$ | $0$ | $3$ | $3$ | $4$ |
 >
 >Optimal $\pi$: TR ↓, BL ↑, BR ←.
+>
+>>[!info]- Capiamo: i calcoli
+>>![[bangdesk.gif]]
+>>Metà delle volte la mossa riesce, metà ruota di $90°$ in senso orario. Ogni mossa costa $1$. Sbattere contro un muro porta in $\bot$, da cui si esce solo con $a^{giveup}$ ($10^6$): per questo le mosse che possono finire contro un muro non vengono mai scelte. La policy ottima usa solo mosse che restano nella griglia anche ruotando:
+>>- TR ↓: riesce → BR, ruota (←) → TL (goal)
+>>- BL ↑: riesce → TL (goal), ruota (→) → BR
+>>- BR ←: riesce → BL, ruota (↑) → TR
+>>
+>>**Iterazione 2** (valori dell'iterazione 1: TR $=$ BL $=$ BR $= 1$):
+>>- TR: $1 + \frac{1}{2} \cdot V(BR) + \frac{1}{2} \cdot V(TL) = 1 + \frac{1}{2} \cdot 1 + 0 = 1.5$
+>>- BR: $1 + \frac{1}{2} \cdot V(BL) + \frac{1}{2} \cdot V(TR) = 1 + \frac{1}{2} + \frac{1}{2} = 2$
+>>
+>>**Valori limite (il trucchetto della lavagna)**: invece di iterare all'infinito, si fissa la policy ottima (le frecce della slide) e si scrive la Bellman equation usando **solo** l'azione della policy, senza il $\min$:
+>>$$V^*(BL) = 1 + \tfrac{1}{2} \cdot 0 + \tfrac{1}{2} V^*(BR) \qquad V^*(TR) = 1 + \tfrac{1}{2} V^*(BR) + \tfrac{1}{2} \cdot 0$$
+>>$$V^*(BR) = 1 + \tfrac{1}{2} V^*(BL) + \tfrac{1}{2} V^*(TR)$$
+>>Sostituendo: $V^*(BR) = 1 + \frac{1}{2}\left(1 + \frac{1}{2} V^*(BR)\right) + \frac{1}{2}\left(1 + \frac{1}{2} V^*(BR)\right) = 2 + \frac{1}{2} V^*(BR)$, quindi $V^*(BR) = 4$ e $V^*(TR) = V^*(BL) = 3$. Sono i **passi attesi** per arrivare al goal (costi unitari).
+>>
+>>Funziona perché con la policy ottima vale $V^* = V^{\pi^*}$, e $V^{\pi^*}$ soddisfa equazioni **lineari** (senza $\min$), che si risolvono direttamente. Il limite: bisogna già conoscere la policy ottima. Con una policy non ottima si otterrebbe il suo $V^\pi$, non $V^*$.
+>>
+>>Differenza rispetto ai dMDP: si parte da $0$ e i valori **crescono** verso $V^*$. La stima iniziale è ottimista ("arrivare costa $0$"), e ogni iterazione aggiunge il costo di un passo in più.
 
->[!note]- Capiamo: i calcoli
+>[!note] Capiamo
 >![[bangdesk.gif]]
->Metà delle volte la mossa riesce, metà ruota di $90°$ in senso orario. Ogni mossa costa $1$. Sbattere contro un muro porta in $\bot$, da cui si esce solo con $a^{giveup}$ ($10^6$): per questo le mosse che possono finire contro un muro non vengono mai scelte. La policy ottima usa solo mosse che restano nella griglia anche ruotando:
->- TR ↓: riesce → BR, ruota (←) → TL (goal)
->- BL ↑: riesce → TL (goal), ruota (→) → BR
->- BR ←: riesce → BL, ruota (↑) → TR
+>**Perché negli SSP si inizializza a $0$?** Partendo da $V = 0$, il primo Bellman backup dà
+>$$\min_a c(a) + \sum_{s'} T(s, a, s') \cdot 0 = \min_a c(a)$$
+>cioè il costo minimo delle azioni applicabili (nella tabella: tutti $1$ all'iterazione 1). Inizializzare direttamente a $\min_a c(a)$ vorrebbe dire fare a mano la prima iterazione: non si risparmia niente, quindi si parte da $0$.
 >
->**Iterazione 2** (valori dell'iterazione 1: TR $=$ BL $=$ BR $= 1$):
->- TR: $1 + \frac{1}{2} \cdot V(BR) + \frac{1}{2} \cdot V(TL) = 1 + \frac{1}{2} \cdot 1 + 0 = 1.5$
->- BR: $1 + \frac{1}{2} \cdot V(BL) + \frac{1}{2} \cdot V(TR) = 1 + \frac{1}{2} + \frac{1}{2} = 2$
+>È lo stesso nei dMDP: inizializzare con $R(s)$ (che dipende dallo stato, non è una costante) equivale a partire da $0$ e fare un backup, perché $R(s) + \max_a \gamma \sum_{s'} T(s, a, s') \cdot 0 = R(s)$.
 >
->**Valori limite**: con la policy fissata si risolve il sistema
->$$V(TR) = V(BL) = 1 + \tfrac{1}{2} V(BR) \qquad V(BR) = 1 + \tfrac{1}{2} V(BL) + \tfrac{1}{2} V(TR)$$
->Sostituendo: $V(BR) = 2 + \frac{1}{2} V(BR)$, cioè $V(BR) = 4$ e $V(TR) = V(BL) = 3$. Sono i **passi attesi** per arrivare al goal (costi unitari).
+>In più, negli SSP lo $0$ ha due vantaggi:
+>- gli stati goal devono valere $0$ ($V^*(s^G) = 0$), quindi per loro è già il valore giusto
+>- con costi positivi, $0$ è una **sottostima** di $V^*$, quindi i valori salgono verso $V^*$ a ogni iterazione ($0 \to 1 \to 1.5 \to 2 \to \dots \to 3$)
 >
->Differenza rispetto ai dMDP: si parte da $0$ e i valori **crescono** verso $V^*$. La stima iniziale è ottimista ("arrivare costa $0$"), e ogni iterazione aggiunge il costo di un passo in più.
+>L'inizializzazione può comunque essere arbitraria (VI converge lo stesso). Un'inizializzazione migliore di $0$ è un'euristica $h$: è l'idea della heuristic search.
+
+---
+## Heuristic search: LAO\*
+### Before we begin
+**Heuristic search for SSPs** (the basic idea):
+- **heuristic function** = initialization of the value function $V$
+- **heuristic search** = **asynchronous VI**: employ Bellman state-value updates individually on **selected** states, instead of on all states at every iteration
+
+**Algorithms**: quite a lot out there.
+- **systematic** algorithms (extension of A*) → LAO\* and variants thereof
+- **sampling-based** algorithms → RTDP, labeled RTDP, …
+- **depth-first** algorithms → heuristic dynamic programming, learning DFS, …
+
+Here we consider only **LAO\***, as it's the most similar to the heuristic search algorithms seen for classical planning.
+
+### Heuristic functions in SSPs
+>[!info] **Definition** (Heuristic function)
+>Given an SSP $(S, A, c, T, I, S^G)$, a **heuristic function**, short **heuristic**, for $\Theta$ is a function $h : S \to \mathbb{R}^{+}_{0}$.
+
+$h(s)$ estimates $V^*(s)$, i.e. the expected cost-to-goal from $s$.
+
+>[!info] **Definition** ($h$ properties)
+>Given an SSP $(S, A, c, T, I, S^G)$ and a heuristic $h$ for $\Theta$. The heuristic is called:
+>- **goal-aware** if $h(s) = 0$ for $s^G \in S^G$
+>- **admissible** if $h(s) \leq V^*(s)$ for $s \in S$
+>- **consistent** if $h(s) \leq c(a) + \sum_{s'} T(s, a, s')\, h(s')$ for $s \notin S^G$, $a \in A(s)$
+
+Same properties as in classical planning, where the successor value $h(s')$ is replaced by its **expectation** over the outcomes of $a$.
+
+**The Bellman operator**:
+$$\mathcal{B}V(s) = \min_{a \in A(s)} c(a) + \sum_{s'} T(s, a, s')\, V(s') \quad \text{for } s \notin S^G$$
+→ consistency is equivalent to $h(s) \leq \mathcal{B}h(s)$ for $s \notin S^G$ (the inequality must hold for every action, hence also for the minimizing one)
+
+>[!info] **Proposition**
+>If $h$ is consistent and goal-aware, then $h$ is admissible.
+>
+>**Proof**: by prerequisite, $h \leq \mathcal{B}h$; and $\mathcal{B}h$ is again consistent because
+>$$\mathcal{B}h(s) = c(a) + \sum_{s'} T(s, a, s')\, h(s') \leq c(a) + \sum_{s'} T(s, a, s')\, \mathcal{B}h(s')$$
+>Hence:
+>$$h(s) \leq \mathcal{B}h(s) \leq \mathcal{B}^2 h(s) \leq \dots \leq \lim_{k \to \infty} \mathcal{B}^k h(s) = V^*(s) \quad \text{for } s \notin S^G$$
+
+>[!note] Capiamo
+>![[bangdesk.gif]]
+>Applicare $\mathcal{B}$ a $h$ è come fare un'iterazione di value iteration partendo da $h$. Se $h$ è consistente, ogni iterazione non può abbassare i valori ($h \leq \mathcal{B}h$), ma solo alzarli o lasciarli uguali. La value iteration converge a $V^*$, quindi partendo da $h$ si sale fino a $V^*$: $h$ era già sotto $V^*$ fin dall'inizio, cioè è ammissibile.
+
+### LAO\* overview
+**Concepts**:
+- **generated states** in the forward search process → $Gen$
+- **explicit graph** $\theta^{Gen}$ → the sub-SSP restricted to $Gen$, where the **open** states $s$ are set to have value $h(s)$
+- **best partial solution** $\theta^{Gen}|_{\pi^{*Gen}}(I)$ → the policy envelope of the optimal policy $\pi^{*Gen}$ for $\theta^{Gen}$
+
+**Algorithm**:
+1. $Gen \leftarrow \{I\}$
+2. expand a non-goal open state of $\theta^{Gen}|_{\pi^{*Gen}}(I)$, adding its successor states to $Gen$
+3. run VI on $\theta^{Gen}$, updating $\pi^{*Gen}$ and $\theta^{Gen}|_{\pi^{*Gen}}(I)$
+4. if $\theta^{Gen}|_{\pi^{*Gen}}(I)$ has a non-goal open state then go to 2, else terminate
+
+>[!note] Capiamo
+>![[bangdesk.gif]]
+>L'idea è quella di A*: non guardare tutti gli stati, ma solo quelli che servono.
+>- si costruisce un pezzo dello spazio degli stati ($Gen$), partendo da $I$
+>- gli stati non ancora espansi (**open**) vengono trattati come se fossero dei goal, con costo rimanente stimato $h(s)$
+>- su questo pezzo piccolo si fa **VI**, e si trova la policy migliore **per quello che si sa finora** ($\pi^{*Gen}$)
+>- si guarda dove porta questa policy (il suo envelope): se può finire in uno stato open, quello stato va espanso, perché la sua stima $h$ potrebbe essere sbagliata
+>- quando l'envelope della policy migliore contiene solo stati espansi o goal, ci si ferma
+>
+>Differenza con A*: in A* si espande un nodo alla volta lungo il **percorso** migliore. Qui la soluzione è una **policy**, che a causa delle transizioni probabilistiche può portare in più stati, quindi si guarda tutto l'envelope.
+
+### LAO\* concepts, precisely
+>[!info] **Definition** (Explicit graph in LAO\*)
+>Given an SSP $(S, A, c, T, I, S^G)$ and sets of states $Gen \ni I$ and $Open \subseteq Gen$, the **explicit graph** w.r.t. $Gen$ and $Open$ is the SSP
+>$$\theta^{Gen} = (Gen, A, c, T|_{Gen \times A}, I, (S^G \cap Gen) \cup Open)$$
+
+Open states are goal states. In particular, they are absorbing (as in the [[#Stochastic shortest path problems (SSPs)|SSP definition]]).
+
+>[!info] **Definition** ($V^\pi$ and $V^*$ in the explicit graph)
+>Given an explicit graph $\theta^{Gen} = (Gen, A, c, T|_{Gen \times A}, I, (S^G \cap Gen) \cup Open)$, a heuristic $h$, $s \in Gen$, and a policy $\pi$ for $\theta^{Gen}$ closed in $s$, the value of $s$ under $\pi$ is
+>$$V^{\pi}(s) = \mathbb{E}\left[\sum_{i \geq 0} c_{t+i}\right]$$
+>where $c_{t+i} = c(\pi(s_{t+i}))$ given a state sequence $s_t, s_{t+1}, \dots$ induced by $\pi$ and $T|_{Gen \times A}$ starting from $s = s_t$, the expectation is over these sequences, and **if $s_{t+i} \in Open$ then $c_{t+i} := h(s_{t+i})$** and $c_{t+j} := 0$ for $j > i$. The optimal value of $s$ is $V^{*Gen}(s) = \min_{\pi \text{ closed in } s} V^{\pi}(s)$.
+
+- open states $s$ are handled as a special case of goal states, with value $h(s)$: reaching them "costs" $h(s)$, and then the execution stops
+- the best partial solution in LAO\* is the envelope $\theta^{Gen}|_{\pi^{*Gen}}(I)$ of $\pi^{*Gen}$ (see the [[#Action policies in dMDPs|policy envelope definition]])
+
+### LAO\*
+>[!important] Pseudocode
+>$$
+>\begin{array}{l}
+>\textbf{function } {\color{yellow}\mathit{LAO}^*}(\mathit{SSP}\ \Theta = (S, A, c, T, I, S^G)) \textbf{ returns } \text{an optimal policy for } \Theta \\
+>\quad Gen \leftarrow \{I\} \\
+>\quad Open \leftarrow \{I\} \\
+>\quad \textbf{while } \theta^{Gen}|_{\pi^{*Gen}}(I) \text{ contains } s \in Open \setminus S^G \textbf{ do} \\
+>\qquad Open \leftarrow Open \setminus \{s\} \\
+>\qquad \textbf{for each } a \in A(s) \text{ and } s' \text{ s.t. } T(s, a, s') > 0 \text{ and } s' \notin Gen \textbf{ do} \\
+>\qquad\quad Gen \leftarrow Gen \cup \{s'\} \\
+>\qquad\quad Open \leftarrow Open \cup \{s'\} \\
+>\qquad \text{run VI on } \theta^{Gen}, \text{ updating } \pi^{*Gen} \text{ and } \theta^{Gen}|_{\pi^{*Gen}}(I) \\
+>\quad \textbf{return } \pi^{*Gen}
+>\end{array}
+>$$
+>
+>where:
+>- $Open$ always contains the non-expanded states in $Gen$
+>- most of the work is done in creating $\theta^{Gen}$, and computing $\pi^{*Gen}$ and $\theta^{Gen}|_{\pi^{*Gen}}(I)$
+>- **duplicates** (states $s'$ already contained in $Gen$) are not re-inserted (in particular, not into $Open$)
+>- $\Theta$ as input is a notation convenience: LAO\* only needs the simulator API (applicable actions and successor states with their probabilities)
+
+### The grid example again
+![[PLACEHOLDER slide 38 - LAO\* on the grid, steps 0-3]]
+
+- $2 \times 3$ grid, goal TL, initial state $I$ = ML. $p^{right} = 0.5$ as before (moves into walls → $\bot$, only $a^{giveup}$ at $10^6$)
+- $h$: Manhattan distance (= length of the deterministic plan)
+- in the slide: green = inner node (expanded) in $\theta^{Gen}$, yellow = open node in $\theta^{Gen}$, blue circle = node to be expanded, arrows = $\pi^{*Gen}$
+- formally $\pi^{*Gen}(s)$ is also defined for open $s$, but these decisions do not matter and are omitted
+
+>[!example]- LAO\* step by step
+>Initial values = $h$: TL $0$, TR $1$, ML $1$, MR $2$, BL $2$, BR $3$.
+>
+>**Step 1: expand ML ($I$)**. Successors TL, MR, BL become open. VI on $\theta^{Gen}$ (open states have fixed value $h$):
+>- ML ↑: $1 + \frac{1}{2} V(TL) + \frac{1}{2} V(MR) = 1 + 0 + \frac{1}{2} \cdot 2 = 2$
+>- the envelope of ↑ contains MR (open) → **expand MR**
+>
+>**Step 2: expand MR**. TR, BR become open. VI:
+>- MR ←: $1 + \frac{1}{2} V(ML) + \frac{1}{2} V(TR)$, with $V(TR) = h(TR) = 1$
+>- ML ↑: $1 + \frac{1}{2} \cdot 0 + \frac{1}{2} V(MR)$
+>- solving: $V(ML) = \frac{7}{3}$, $V(MR) = \frac{8}{3}$
+>- the envelope contains TR (open) → **expand TR**
+>
+>**Step 3: expand TR**. Its successors are already in $Gen$. VI:
+>- TR ↓: $1 + \frac{1}{2} V(MR) + \frac{1}{2} \cdot 0$
+>- MR ←: $1 + \frac{1}{2} V(ML) + \frac{1}{2} V(TR)$
+>- ML ↑: $1 + \frac{1}{2} V(MR)$
+>- solving: $V(ML) = V(TR) = 3$, $V(MR) = 4$
+>- the envelope $\{ML, TL, MR, TR\}$ contains no non-goal open state → **terminate**
+>
+>BL and BR were generated but **never expanded**, and their values are still $h$: the optimal policy from $I$ never goes there. This is the gain over VI, which would update all states at every iteration.
+
+### Another example
+![[PLACEHOLDER slide 39 - LAO\* on the 3x3 grid with obstacle]]
+
+- actions N, S, E; probability $0.5$ success, probability $0.5$ nothing happens
+- unit costs
+- $h$: length of the deterministic plan (assuming probability $1$ success)
+
+>[!example]- The computation
+>Each action succeeds only half of the times, so for a state $s$ with action $a$ leading to $s'$:
+>$$V(s) = 1 + \tfrac{1}{2} V(s') + \tfrac{1}{2} V(s) \;\Rightarrow\; V(s) = 2 + V(s')$$
+>Each step costs $2$ in expectation.
+>- **start**: $V(1) = h(1) = 3$
+>- **expand 1**: N leads to 2 ($h = 2$) → $V(1) = 2 + 2 = 4$
+>- **expand 2**: E leads to 3 ($h = 1$) → $V(2) = 2 + 1 = 3$, $V(1) = 2 + 3 = 5$
+>- **expand 3**: E leads to 4 (goal, $0$) → $V(3) = 2$, $V(2) = 4$, $V(1) = 6$ → terminate
+>
+>At every step the value of the start state **increases**, from the optimistic estimate $3$ towards the true $V^*(1) = 6$ (3 steps × 2 expected attempts each). State 8 is generated but never expanded.
+
+### LAO\* properties
+Assuming that VI converges to exactly $V^*$ (or using an algorithm, like policy iteration, which does converge to exactly $V^*$):
+
+>[!info] **Theorem** (Optimality of LAO\*)
+>Let $\Theta = (S, A, c, T, I, S^G)$ be an SSP, and let $h$ be a heuristic function for $\Theta$. If $h$ is admissible, then:
+>1. $V^{*Gen}(s) \leq V^*(s)$ for every $s$, throughout the algorithm
+>2. $V^{*Gen}(s) = V^*(s)$ for every $s$ in $\theta^{Gen}|_{\pi^{*Gen}}(I)$ upon termination
+>3. LAO\* terminates after a finite number of iterations
+>
+>In particular, the policy returned by LAO\* is optimal.
+
+**Notes**:
+- why is an admissible $h$ enough, rather than a consistent $h$? Is "node re-opening" somehow done? Yes: if $s$ is reached by a better path later on, then that path is contained in $\theta^{Gen}$ and taken into account by VI
+- in VI, it is enough to consider states with a path of optimal actions to the expanded state $s$ (else, their value cannot have changed)
+- no need to re-initialize VI in each iteration, we can start from the previous values. If $h$ is consistent then these will monotonically increase towards $V^*$
+
+>[!note] Capiamo
+>![[bangdesk.gif]]
+>Perché LAO\* è ottimo? Con $h$ ammissibile, gli stati open hanno un valore **ottimista** (sottostima del costo vero). Quindi ogni policy che passa per stati open sembra al massimo **più conveniente** di quanto sia davvero (punto 1: $V^{*Gen} \leq V^*$). Quando la policy migliore non passa più per nessuno stato open, il suo valore è **esatto**, perché usa solo stati espansi e goal veri. Le alternative, che passano per stati open, sembrano costare almeno quanto lei pur essendo ottimiste: in realtà costano ancora di più. Quindi la policy trovata è davvero ottima. È lo stesso ragionamento per cui A* con $h$ ammissibile restituisce un percorso ottimo.
