@@ -3,6 +3,39 @@ Class: "[[Artificial Intelligence]]"
 Sem: WiSe 26/27
 ---
 ---
+## Index
+- [[#Introduction|Introduction]]
+	- [[#Introduction#A Markov decision process|A Markov decision process]]
+	- [[#Introduction#MDPs, more generally|MDPs, more generally]]
+- [[#Discounted-reward MDPs (dMDPs)|Discounted-reward MDPs (dMDPs)]]
+	- [[#Discounted-reward MDPs (dMDPs)#Action policies in dMDPs|Action policies in dMDPs]]
+	- [[#Discounted-reward MDPs (dMDPs)#What's the objective?|What's the objective?]]
+	- [[#Discounted-reward MDPs (dMDPs)#The policy-value function|The policy-value function]]
+	- [[#Discounted-reward MDPs (dMDPs)#Optimal value function and optimal policy|Optimal value function and optimal policy]]
+- [[#Value iteration (VI)|Value iteration (VI)]]
+	- [[#Value iteration (VI)#The Bellman equation|The Bellman equation]]
+		- [[#The Bellman equation#Uses of the Bellman equation|Uses of the Bellman equation]]
+	- [[#Value iteration (VI)#The algorithm|The algorithm]]
+	- [[#Value iteration (VI)#VI in the grid example|VI in the grid example]]
+	- [[#Value iteration (VI)#Value iteration: discussion|Value iteration: discussion]]
+- [[#Stochastic shortest path problems (SSPs)|Stochastic shortest path problems (SSPs)]]
+	- [[#Stochastic shortest path problems (SSPs)#The policy-value function|The policy-value function]]
+	- [[#Stochastic shortest path problems (SSPs)#Discussion|Discussion]]
+	- [[#Stochastic shortest path problems (SSPs)#Value iteration in a smaller grid example|Value iteration in a smaller grid example]]
+- [[#Heuristic search: LAO\*|Heuristic search: LAO\*]]
+	- [[#Heuristic search: LAO\*#Before we begin|Before we begin]]
+	- [[#Heuristic search: LAO\*#Heuristic functions in SSPs|Heuristic functions in SSPs]]
+	- [[#Heuristic search: LAO\*#LAO\* overview|LAO\* overview]]
+	- [[#Heuristic search: LAO\*#LAO\* concepts, precisely|LAO\* concepts, precisely]]
+	- [[#Heuristic search: LAO\*#LAO\*|LAO\*]]
+	- [[#Heuristic search: LAO\*#LAO\* properties|LAO\* properties]]
+- [[#MCTS for SSPs|MCTS for SSPs]]
+	- [[#MCTS for SSPs#Before we begin|Before we begin]]
+	- [[#MCTS for SSPs#Reminder: MCTS|Reminder: MCTS]]
+	- [[#MCTS for SSPs#What changes for SSPs|What changes for SSPs]]
+	- [[#MCTS for SSPs#TreePolicy and Expand|TreePolicy and Expand]]
+	- [[#MCTS for SSPs#RollOut and UpdatePath|RollOut and UpdatePath]]
+---
 ## Introduction
 
 | Environment class                       | Deterministic vs. stochastic | Single-agent vs. multi-agent |
@@ -92,13 +125,13 @@ dMDPs are like state spaces in classical planning, but with:
 >>Adesso vediamo tre policy diverse.
 >>
 >>**Policy 1: definita su A, B, C (non su D).**  
->>$dom(\pi) = \{A, B, C\}$, che contiene $\{A, B, C\}$ → **closed in A**. Comunque vada, la policy sa sempre cosa fare. Che non sia definita su D non importa, perché in D non ci si arriva.
+>>$dom(\pi) = \{A, B, C\}$, che contiene $\{A, B, C\}$ → **closed in A\**. Comunque vada, la policy sa sempre cosa fare. Che non sia definita su D non importa, perché in D non ci si arriva.
 >>
 >>**Policy 2: definita solo su A e B.**  
->>$dom(\pi) = \{A, B\}$, che **non** contiene C → **non closed in A**. Il 20% delle volte finisci in C e la policy non ti dice cosa fare. L'esecuzione si blocca, e il valore $V^\pi(A)$ non si può calcolare.
+>>$dom(\pi) = \{A, B\}$, che **non** contiene C → **non closed in A\**. Il 20% delle volte finisci in C e la policy non ti dice cosa fare. L'esecuzione si blocca, e il valore $V^\pi(A)$ non si può calcolare.
 >>
 >>**Policy 3: definita solo su A e B, in un mondo senza rumore** (l'azione porta sempre in B).  
->>Ora $S|_\pi(A) = \{A, B\}$, perché C non è più raggiungibile. $dom(\pi) = \{A, B\}$ lo contiene → **closed in A**.
+>>Ora $S|_\pi(A) = \{A, B\}$, perché C non è più raggiungibile. $dom(\pi) = \{A, B\}$ lo contiene → **closed in A\**.
 
 >[!example] Racetrack as a dMDP
 >![[Pasted image 20261208214338.png|522]]
@@ -125,7 +158,7 @@ dMDPs are like state spaces in classical planning, but with:
 >>- è **assorbente** → qualunque azione ti lascia lì
 >>- ha **reward $0$** → l'esecuzione continua all'infinito, ma aggiunge solo zeri alla somma. In pratica il conto si chiude
 >>
->>**Perché serve "Terminate" nella griglia.** Senza $\dashv$, l'agente potrebbe restare nella cella con reward $1$ e incassarla a ogni passo: con $\gamma = 0.5$ il valore sarebbe $1 + 0.5 + 0.25 + \dots = 2$. Con "Terminate" la reward $1$ si prende **una volta sola**, poi si va in $\dashv$: l'obiettivo è arrivarci, non restarci.
+>>**Perché serve "Terminate" nella griglia.** Senza $\dashv$, l'agente potrebbe restare nella cella con reward $1$ e incassarla a ogni passo: con $\gamma = 0.5$ il valore sarebbe $1 + 0.5 + 0.25 + \dots = 2$. Con "Terminate" la reward $1$ si prende **una volta solA\**, poi si va in $\dashv$: l'obiettivo è arrivarci, non restarci.
 >>
 >>**Perché anche i muri portano in $\dashv$.** È una scelta di modellazione: sbattere contro un muro fa finire l'esecuzione e perdere tutte le reward future. Per questo, nel caso stocastico, i valori scendono: ogni mossa ha una probabilità di finire contro un muro.
 >>
@@ -493,7 +526,7 @@ $$V(s) \leftarrow \min_{a \in A(s)} c(a) + \sum_{s'} T(s, a, s')\, V(s') \qquad 
 >
 >In più, negli SSP lo $0$ ha due vantaggi:
 >- gli stati goal devono valere $0$ ($V^*(s^G) = 0$), quindi per loro è già il valore giusto
->- con costi positivi, $0$ è una **sottostima** di $V^*$, quindi i valori salgono verso $V^*$ a ogni iterazione ($0 \to 1 \to 1.5 \to 2 \to \dots \to 3$)
+>- con costi positivi, $0$ è una **sottostimA\** di $V^*$, quindi i valori salgono verso $V^*$ a ogni iterazione ($0 \to 1 \to 1.5 \to 2 \to \dots \to 3$)
 >
 >L'inizializzazione può comunque essere arbitraria (VI converge lo stesso). Un'inizializzazione migliore di $0$ è un'euristica $h$: è l'idea della heuristic search.
 
@@ -505,13 +538,14 @@ $$V(s) \leftarrow \min_{a \in A(s)} c(a) + \sum_{s'} T(s, a, s')\, V(s') \qquad 
 - **heuristic search** = **asynchronous VI**: employ Bellman state-value updates individually on **selected** states, instead of on all states at every iteration
 
 **Algorithms**: quite a lot out there.
-- **systematic** algorithms (extension of A*) → LAO\* and variants thereof
+- **systematic** algorithms (extension of A\*) → LAO\* and variants thereof
 - **sampling-based** algorithms → RTDP, labeled RTDP, …
 - **depth-first** algorithms → heuristic dynamic programming, learning DFS, …
 
 Here we consider only **LAO\***, as it's the most similar to the heuristic search algorithms seen for classical planning.
 
 ### Heuristic functions in SSPs
+
 >[!info] **Definition** (Heuristic function)
 >Given an SSP $(S, A, c, T, I, S^G)$, a **heuristic function**, short **heuristic**, for $\Theta$ is a function $h : S \to \mathbb{R}^{+}_{0}$.
 
@@ -528,6 +562,11 @@ Same properties as in classical planning, where the successor value $h(s')$ is r
 **The Bellman operator**:
 $$\mathcal{B}V(s) = \min_{a \in A(s)} c(a) + \sum_{s'} T(s, a, s')\, V(s') \quad \text{for } s \notin S^G$$
 → consistency is equivalent to $h(s) \leq \mathcal{B}h(s)$ for $s \notin S^G$ (the inequality must hold for every action, hence also for the minimizing one)
+
+>[!info] Notation (not defined explicitly in the slides)
+>- $\mathcal{B}h$ → the Bellman operator applied to $V := h$ (a heuristic is a value function too): $\mathcal{B}h(s) = \min_{a} c(a) + \sum_{s'} T(s, a, s')\, h(s')$, i.e. one backup that looks one step ahead and trusts $h$ on the successors
+>- $\mathcal{B}^k h$ → $\mathcal{B}$ applied $k$ times: $\mathcal{B}^2 h = \mathcal{B}(\mathcal{B}h)$, … This is iteration $k$ of VI starting from $V = h$
+>- $\lim_{k \to \infty} \mathcal{B}^k h = V^*$ → VI converges to $V^*$ from any starting $V$, in particular from $h$
 
 >[!info] **Proposition**
 >If $h$ is consistent and goal-aware, then $h$ is admissible.
@@ -555,16 +594,17 @@ $$\mathcal{B}V(s) = \min_{a \in A(s)} c(a) + \sum_{s'} T(s, a, s')\, V(s') \quad
 
 >[!note] Capiamo
 >![[bangdesk.gif]]
->L'idea è quella di A*: non guardare tutti gli stati, ma solo quelli che servono.
+>L'idea è quella di A\*: non guardare tutti gli stati, ma solo quelli che servono.
 >- si costruisce un pezzo dello spazio degli stati ($Gen$), partendo da $I$
 >- gli stati non ancora espansi (**open**) vengono trattati come se fossero dei goal, con costo rimanente stimato $h(s)$
 >- su questo pezzo piccolo si fa **VI**, e si trova la policy migliore **per quello che si sa finora** ($\pi^{*Gen}$)
 >- si guarda dove porta questa policy (il suo envelope): se può finire in uno stato open, quello stato va espanso, perché la sua stima $h$ potrebbe essere sbagliata
 >- quando l'envelope della policy migliore contiene solo stati espansi o goal, ci si ferma
 >
->Differenza con A*: in A* si espande un nodo alla volta lungo il **percorso** migliore. Qui la soluzione è una **policy**, che a causa delle transizioni probabilistiche può portare in più stati, quindi si guarda tutto l'envelope.
+>Differenza con A\*: in A\* si espande un nodo alla volta lungo il **percorso** migliore. Qui la soluzione è una **policy**, che a causa delle transizioni probabilistiche può portare in più stati, quindi si guarda tutto l'envelope.
 
 ### LAO\* concepts, precisely
+
 >[!info] **Definition** (Explicit graph in LAO\*)
 >Given an SSP $(S, A, c, T, I, S^G)$ and sets of states $Gen \ni I$ and $Open \subseteq Gen$, the **explicit graph** w.r.t. $Gen$ and $Open$ is the SSP
 >$$\theta^{Gen} = (Gen, A, c, T|_{Gen \times A}, I, (S^G \cap Gen) \cup Open)$$
@@ -580,6 +620,7 @@ Open states are goal states. In particular, they are absorbing (as in the [[#Sto
 - the best partial solution in LAO\* is the envelope $\theta^{Gen}|_{\pi^{*Gen}}(I)$ of $\pi^{*Gen}$ (see the [[#Action policies in dMDPs|policy envelope definition]])
 
 ### LAO\*
+
 >[!important] Pseudocode
 >$$
 >\begin{array}{l}
@@ -602,26 +643,42 @@ Open states are goal states. In particular, they are absorbing (as in the [[#Sto
 >- **duplicates** (states $s'$ already contained in $Gen$) are not re-inserted (in particular, not into $Open$)
 >- $\Theta$ as input is a notation convenience: LAO\* only needs the simulator API (applicable actions and successor states with their probabilities)
 
-### The grid example again
-![[PLACEHOLDER slide 38 - LAO\* on the grid, steps 0-3]]
-
-- $2 \times 3$ grid, goal TL, initial state $I$ = ML. $p^{right} = 0.5$ as before (moves into walls → $\bot$, only $a^{giveup}$ at $10^6$)
-- $h$: Manhattan distance (= length of the deterministic plan)
-- in the slide: green = inner node (expanded) in $\theta^{Gen}$, yellow = open node in $\theta^{Gen}$, blue circle = node to be expanded, arrows = $\pi^{*Gen}$
-- formally $\pi^{*Gen}(s)$ is also defined for open $s$, but these decisions do not matter and are omitted
-
->[!example]- LAO\* step by step
+>[!example] The grid example again
+>![[Pasted image 20261226195824.png]]
+>
 >Initial values = $h$: TL $0$, TR $1$, ML $1$, MR $2$, BL $2$, BR $3$.
 >
 >**Step 1: expand ML ($I$)**. Successors TL, MR, BL become open. VI on $\theta^{Gen}$ (open states have fixed value $h$):
 >- ML ↑: $1 + \frac{1}{2} V(TL) + \frac{1}{2} V(MR) = 1 + 0 + \frac{1}{2} \cdot 2 = 2$
 >- the envelope of ↑ contains MR (open) → **expand MR**
 >
+>>[!info]- Scelta azione ottimale
+>>|Azione in ML|Se riesce|Se ruota|Costo atteso|
+>>|---|---|---|---|
+>>|↑|TL (0)|→ MR (2)|$1 + \frac{1}{2} \cdot 0 + \frac{1}{2} \cdot 2 = \mathbf{2}$|
+>>|→|MR (2)|↓ BL (2)|$1 + 1 + 1 = 3$|
+>>|↓|BL (2)|← muro|enorme|
+>>|←|muro|↑ TL (0)|enorme|
+>>
+>>Il minimo è ↑, quindi $\pi(ML) = ↑$ e $V(ML) = 2$. Seguendo ↑ si può finire in MR, che è open, quindi **si espande MR**.
+>
+>
 >**Step 2: expand MR**. TR, BR become open. VI:
 >- MR ←: $1 + \frac{1}{2} V(ML) + \frac{1}{2} V(TR)$, with $V(TR) = h(TR) = 1$
 >- ML ↑: $1 + \frac{1}{2} \cdot 0 + \frac{1}{2} V(MR)$
 >- solving: $V(ML) = \frac{7}{3}$, $V(MR) = \frac{8}{3}$
 >- the envelope contains TR (open) → **expand TR**
+>
+>>[!info]- Scelta azione ottimale
+>>|Stato|Azione|Se riesce|Se ruota|Costo atteso|
+>> |---|---|---|---|---|
+>> |MR|←|ML ($\frac{7}{3}$)|↑ TR (1)|$1 + \frac{7}{6} + \frac{1}{2} = \mathbf{\frac{8}{3}}$|
+>> |MR|↓|BR (3)|← ML ($\frac{7}{3}$)|$1 + \frac{3}{2} + \frac{7}{6} = \frac{11}{3}$|
+>> |MR|↑, →||finiscono contro un muro|enorme|
+>> |ML|↑|TL (0)|→ MR ($\frac{8}{3}$)|$1 + \frac{4}{3} = \mathbf{\frac{7}{3}}$|
+>> |ML|→|MR ($\frac{8}{3}$)|↓ BL (2)|$1 + \frac{4}{3} + 1 = \frac{10}{3}$|
+>>
+>> Quindi $\pi(MR) = ←$ e $\pi(ML) = ↑$. Seguendo ← da MR si può finire in TR (open), quindi **si espande TR**.
 >
 >**Step 3: expand TR**. Its successors are already in $Gen$. VI:
 >- TR ↓: $1 + \frac{1}{2} V(MR) + \frac{1}{2} \cdot 0$
@@ -632,14 +689,8 @@ Open states are goal states. In particular, they are absorbing (as in the [[#Sto
 >
 >BL and BR were generated but **never expanded**, and their values are still $h$: the optimal policy from $I$ never goes there. This is the gain over VI, which would update all states at every iteration.
 
-### Another example
-![[PLACEHOLDER slide 39 - LAO\* on the 3x3 grid with obstacle]]
-
-- actions N, S, E; probability $0.5$ success, probability $0.5$ nothing happens
-- unit costs
-- $h$: length of the deterministic plan (assuming probability $1$ success)
-
->[!example]- The computation
+>[!example] Another example
+>![[Pasted image 20261226214021.png]]
 >Each action succeeds only half of the times, so for a state $s$ with action $a$ leading to $s'$:
 >$$V(s) = 1 + \tfrac{1}{2} V(s') + \tfrac{1}{2} V(s) \;\Rightarrow\; V(s) = 2 + V(s')$$
 >Each step costs $2$ in expectation.
@@ -666,6 +717,160 @@ Assuming that VI converges to exactly $V^*$ (or using an algorithm, like policy 
 - in VI, it is enough to consider states with a path of optimal actions to the expanded state $s$ (else, their value cannot have changed)
 - no need to re-initialize VI in each iteration, we can start from the previous values. If $h$ is consistent then these will monotonically increase towards $V^*$
 
->[!note] Capiamo
+>[!info] Capiamo
 >![[bangdesk.gif]]
->Perché LAO\* è ottimo? Con $h$ ammissibile, gli stati open hanno un valore **ottimista** (sottostima del costo vero). Quindi ogni policy che passa per stati open sembra al massimo **più conveniente** di quanto sia davvero (punto 1: $V^{*Gen} \leq V^*$). Quando la policy migliore non passa più per nessuno stato open, il suo valore è **esatto**, perché usa solo stati espansi e goal veri. Le alternative, che passano per stati open, sembrano costare almeno quanto lei pur essendo ottimiste: in realtà costano ancora di più. Quindi la policy trovata è davvero ottima. È lo stesso ragionamento per cui A* con $h$ ammissibile restituisce un percorso ottimo.
+>Perché LAO\* è ottimo? Con $h$ ammissibile, gli stati open hanno un valore **ottimista** (sottostima del costo vero). Quindi ogni policy che passa per stati open sembra al massimo **più conveniente** di quanto sia davvero (punto 1: $V^{*Gen} \leq V^*$). Quando la policy migliore non passa più per nessuno stato open, il suo valore è **esatto**, perché usa solo stati espansi e goal veri. Le alternative, che passano per stati open, sembrano costare almeno quanto lei pur essendo ottimiste: in realtà costano ancora di più. Quindi la policy trovata è davvero ottima. È lo stesso ragionamento per cui A\* con $h$ ammissibile restituisce un percorso ottimo.
+
+---
+## MCTS for SSPs
+### Before we begin
+**MCTS for different MDP classes**:
+- MCTS is a flexible **algorithm scheme**: it is easy to adapt to many kinds of environments and planning objectives
+- here: an adaptation for **SSPs**
+- a similar adaptation can be done for dMDPs as well (→ chapter 16)
+
+**MCTS rollout termination** (see also chapter 5):
+- MCTS works best if **rollouts are always short**, i.e. every path ends in a terminal state after a small number of steps
+- intrinsic in most games (e.g. Go, Chess), but not in general
+- $IsTerminal()$ → define for the application/context, e.g. $s$ is a goal state or $A(s) = \emptyset$
+- $Horizon()$ → can be used if sensible, e.g. in classical as well as MDP planning
+
+### Reminder: MCTS
+See [[Sparse search|MCTS in sparse search]]. In each iteration:
+1. **tree policy** traverses the current tree from the root $n_0$ to a leaf $n_L$ (a node that has at least one non-expanded action)
+2. **expand** an arbitrary non-expanded action in $n_L$, yielding a new node $n'_L$ added to the tree
+3. perform a sample run from $n'_L$, using a **rollout policy**, up to a terminal node $n_T$
+4. update visit counts $N(n, a)$ and average action-rewards $Q(n, a)$ on the path from $n'_L$ to $n_0$, with the reward $r$ obtained in $n_T$
+
+### What changes for SSPs
+In classical planning an action has one outcome. Now:
+- actions have a **probability distribution over outcome states**
+- every time we apply an action, we **sample** from that distribution
+
+So the overall pseudo-code stays the same (with $n_L.State \notin S^G$ as the terminal test), and only $TreePolicy()$, $ExpandOne()$ and $RollOut()$ have to be adapted.
+
+>[!important] Pseudocode (overall)
+>$$
+>\begin{array}{l}
+>\textbf{function } {\color{yellow}\mathit{MCTS}}(\mathit{SSP}\ \Theta = (S, A, c, T, I, S^G), s) \textbf{ returns } a \in A(s) \\
+>\quad n_0 \leftarrow \text{node with } n_0.\mathit{State} = s \\
+>\quad \mathit{MCTStree} \leftarrow \text{tree containing only } n_0 \\
+>\quad \textbf{for each } a \in A(n_0.\mathit{State}) \textbf{ do} \\
+>\qquad Q(n_0, a) \leftarrow 0,\ N(n_0, a) \leftarrow 0 \\
+>\quad \textbf{while } \text{time limit not reached } \textbf{do} \\
+>\qquad n_L \leftarrow \mathit{TreePolicy}(\Theta, \mathit{MCTStree}, n_0) \\
+>\qquad \textbf{if } n_L.\mathit{State} \notin S^G \textbf{ then} \\
+>\qquad\quad n'_L \leftarrow \mathit{ExpandOne}(\Theta, \mathit{MCTStree}, n_L) \\
+>\qquad\quad n_T \leftarrow \mathit{RollOut}(\Theta, n'_L) \\
+>\qquad \textbf{else} \\
+>\qquad\quad n'_L \leftarrow \text{parent of } n_L \text{ in } \mathit{MCTStree},\ n_T \leftarrow n_L \\
+>\qquad \mathit{UpdatePath}(\mathit{MCTStree}, n'_L, n_T) \\
+>\quad \textbf{return } \arg\max_{a \in A(n_0.\mathit{State})} Q(n_0, a)
+>\end{array}
+>$$
+>
+>$\Theta$ as input is a notation convenience: MCTS only needs the **simulator API** (applicable actions, sampling an outcome).
+
+### TreePolicy and Expand
+
+>[!important] Pseudocode
+>$$
+>\begin{array}{l}
+>\textbf{function } {\color{yellow}\mathit{TreePolicy}}(\Theta, \mathit{MCTStree}, n) \textbf{ returns } \text{a node} \\
+>\quad \textbf{loop do} \\
+>\qquad \textbf{if } n.\mathit{State} \in S^G \textbf{ then return } n \\
+>\qquad \textbf{if } \text{ex. } a \in A(n.\mathit{State}) \text{ s.t. not ex. } n' \text{ with } (n, a, n') \in \mathit{MCTStree} \textbf{ then return } n \\
+>\qquad a \leftarrow \mathit{Select}(\mathit{MCTStree}, n) \\
+>\qquad n \leftarrow {\color{red} n' \text{ sampled from } T(n.\mathit{State}, a)} \quad {\color{red}\text{// sample } s'\text{; } n' \text{ corresponding node}} \\
+>\\
+>\textbf{function } {\color{yellow}\mathit{ExpandOne}}(\Theta, \mathit{MCTStree}, n) \textbf{ returns } \text{a node} \\
+>\quad \text{arbitrarily choose } a \in A(n.\mathit{State}) \text{ s.t. not ex. } n' \text{ with } (n, a, n') \in \mathit{MCTStree} \\
+>\quad {\color{red}\textbf{for each } s' \text{ s.t. } T(n.\mathit{State}, a, s') > 0 \textbf{ do}} \\
+>\qquad n' \leftarrow \text{node with } n'.\mathit{State} = s' \\
+>\qquad \text{add } (n, a, n') \text{ to } \mathit{MCTStree} \\
+>\qquad \textbf{for each } \text{action } a' \in A(n'.\mathit{State}) \textbf{ do} \\
+>\qquad\quad Q(n', a') \leftarrow 0 \\
+>\qquad\quad N(n', a') \leftarrow 0 \\
+>\quad \textbf{return } {\color{red} n' \text{ sampled from } T(n.\mathit{State}, a)}
+>\end{array}
+>$$
+>
+>where:
+>- **TreePolicy** → $Select$ still chooses an **action** (balancing exploration and exploitation), but then the next node is not determined: the outcome $s'$ is **sampled** from $T$, and we move to the corresponding child
+>- **ExpandOne** → expanding an action adds **one child per possible outcome** $s'$ (all those with $T > 0$), not just one. Then it returns one of them, sampled from $T$
+
+>[!info] Capiamo
+>![[bangdesk.gif]]
+>Nel planning classico ogni azione ha **un** figlio: $(n, a, n')$ con $n'$ unico. Qui un'azione può portare in più stati, quindi nell'albero l'azione $a$ ha **tanti figli** quanti sono i suoi esiti possibili. $Select$ sceglie *quale azione* provare, ma *dove si finisce* lo decide il caso, campionando da $T$, esattamente come succederebbe eseguendo davvero l'azione.
+>
+>Le probabilità non compaiono mai esplicitamente nei calcoli: entrano attraverso il **campionamento ripetuto**. Gli esiti più probabili vengono campionati più spesso, quindi pesano di più nelle medie $Q(n, a)$.
+
+### RollOut and UpdatePath
+
+>[!important] Pseudocode
+>$$
+>\begin{array}{l}
+>\textbf{function } {\color{yellow}\mathit{RollOut}}(\Theta, n) \textbf{ returns } \text{a node} \\
+>\quad d \leftarrow 0 \\
+>\quad \textbf{loop do} \\
+>\qquad \textbf{if } n.\mathit{State} \in S^G \textbf{ then return } n \\
+>\qquad \textbf{if } d = \mathit{Horizon}() \textbf{ then return } n \\
+>\qquad \text{uniformly sample } a \in A(n.\mathit{State}) \\
+>\qquad n \leftarrow {\color{red} n' \text{ sampled from } T(n.\mathit{State}, a)} \\
+>\qquad d \leftarrow d + 1 \\
+>\\
+>\textbf{function } {\color{yellow}\mathit{UpdatePath}}(\mathit{MCTStree}, n, n_T) \quad {\color{red}\text{// no changes}} \\
+>\quad \textbf{while } n \text{ is not NULL } \textbf{do} \\
+>\qquad \ldots \\
+>\qquad Q(n, a) \leftarrow Q(n, a) + \mathit{Reward}(n, \ldots, n_T) \\
+>\qquad \ldots
+>\end{array}
+>$$
+
+- $Reward(n, \dots, n_T)$ → like in cost-optimal planning: if $n_T$ is a goal then $-1 \cdot$ sum of action costs on the path $n, \dots, n_T$, else a high negative number
+- the **expectation over costs** comes in through the **repeated sampling** of outcome states from $T$
+
+>[!info]
+>MCTS maximizes $Q$, while SSPs minimize costs: this is why the reward is the **negative** cost. The final $\arg\max_a Q(n_0, a)$ chooses the action with the lowest estimated expected cost.
+
+>[!example] Very simple path planning
+>![[Pasted image 20261226215244.png|397]]
+>
+>**Setup**
+>- $2 \times 2$ grid: $I$ in A1, goal $G$ in A2, B2 blocked
+>- terminal states: A2, B1, and the failed terminal state $\bot$
+>- terminal reward: A2 → $(-1) \cdot \sum$ action costs, B1 → $-10$, $\bot$ → $-20$
+>- actions: only S, E. Unit costs (i.e. costs $1$). Each action **succeeds with probability $0.5$**, else goes to $\bot$
+>- $Expand$: chooses S, E in this order for each state
+>- $RollOut$: random
+>- $Select$: guided, $Q(n, a) + c\,\dfrac{\hat{\pi}_{tree}(n.State, a)}{N(n, a)}$ with $c = 10$ and $\hat{\pi}_{tree}$: S $\mapsto 0.75$, E $\mapsto 0.25$ in all states
+>
+>From A1: S leads to B1 (reward $-10$) or $\bot$ ($-20$); E leads to A2 (reward $-1$, one action of cost $1$) or $\bot$ ($-20$). All successors are terminal, so the rollouts end immediately.
+>
+>**The blackboard run**
+>
+>![[Pasted image 20261226215155.png]]
+>
+>| It. | TreePolicy → Expand | Sampled outcome | $r$ | Updates |
+>|---|---|---|---|---|
+>| I | A1 has free actions → expand S (adds B1 and $\bot$) | B1 | $-10$ | $Q(A1,S) = -10$, $N(A1,S) = 1$ |
+>| II | A1 still has E free → expand E (adds A2 and $\bot$) | A2 | $-1$ | $Q(A1,E) = -1$, $N(A1,E) = 1$ |
+>
+>**Iteration III**: A1 is complete, so $Select$ chooses:
+>$$SelVal(A1, S) = -10 + 10 \cdot \frac{0.75}{1} = -2.5 \qquad SelVal(A1, E) = -1 + 10 \cdot \frac{0.25}{1} = 1.5$$
+>→ **E** is selected, even though $\hat{\pi}_{tree}$ prefers S: the observed reward of E is much better than that of S.
+>
+>**True expected values**: $Q^*(A1, S) = 0.5 \cdot (-10) + 0.5 \cdot (-20) = -15$ and $Q^*(A1, E) = 0.5 \cdot (-1) + 0.5 \cdot (-20) = -10.5$, so E is indeed the better action.
+>
+>>[!warning] An unlucky run
+>>Outcomes are sampled, so other runs differ. Suppose that in iteration II the sampled outcome of E is $\bot$ instead of A2:
+>>
+>>| It. | Choice | Sampled outcome | $r$ | Updates |
+>>|---|---|---|---|---|
+>>| II | expand E | $\bot$ | $-20$ | $Q(A1,E) = -20$, $N = 1$ |
+>>| III | Select: S $= -10 + \frac{7.5}{1} = -2.5$, E $= -20 + \frac{2.5}{1} = -17.5$ → **S** | $\bot$ | $-20$ | $Q(A1,S) = -15$, $N = 2$ |
+>>| IV | Select: S $= -15 + \frac{7.5}{2} = -11.25$, E $= -17.5$ → **S** | B1 | $-10$ | $Q(A1,S) \approx -13.3$, $N = 3$ |
+>>
+>>E is stuck at $-17.5$, while S stays around $-15$ plus its bonus. With this $Select$ (no $\ln N(n)$ term, as in chapter 5) the bonus of E never grows, so E is never tried again and MCTS returns **S**: the wrong action.
+>>
+>>With stochastic outcomes, a single unlucky sample can hide the best action: $Select$ needs **sufficient exploration**.
